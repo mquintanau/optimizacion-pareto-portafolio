@@ -1,2 +1,69 @@
+% Integrante 3 (falta lo que depende de los Integrantes 2 y 4)
 \section{Discusión}
-\pendiente{Integrante 3 con Integrante 2: los resultados frente a la literatura. ¿Coincide la discontinuidad con lo que reporta \cite{chang2000}? ¿Lo de la suma ponderada con \cite{das1997}? ¿NSGA-II se acerca a la frontera exacta como dicen \cite{anagnostopoulos2010,kaucic2019}? ¿En qué difiere y por qué (tamaño de la instancia, datos, cotas $\ell$ y $u$)?}
+\label{sec:discusion}
+
+\subsection{La frontera con cardinalidad no es convexa}
+Cesarone et al.~\cite{cesarone2010} muestran que, con cardinalidad, la varianza
+mínima no tiene por qué ser una función convexa del retorno. En nuestros datos
+eso no es una rareza teórica. En $N=30$, 10 de los 50 puntos de la frontera son no
+soportados, y el multiplicador $\lambda$, que en una frontera convexa solo
+podría crecer, baja de forma clara siete veces al recorrerla. La explicación está en la
+decisión: a lo largo de los 50 puntos el conjunto de acciones compradas cambia 13
+veces. Entre dos cambios la frontera se comporta como la de Markowitz con esas
+acciones fijas. Al cambiar de acciones se pasa a otra curva, con otra
+pendiente. Para el gestor, eso significa que cerca de un cambio un poco más de
+retorno puede exigir vender una acción y comprar otra, no solo ajustar pesos.
+
+\subsection{Qué pierde la suma ponderada}
+Los dos defectos que describen Kim y de Weck~\cite{kim2005} aparecen aquí. Los
+pesos uniformes no dan puntos uniformes: 51 pesos producen 46 puntos distintos. Y
+quedan tramos vacíos, el mayor entre 26,9\,\% y 30,7\,\% de retorno y otro entre
+13,0\,\% y 16,4\,\%, en los que la $\varepsilon$-restricción sí encuentra
+portafolios eficientes no soportados.
+
+Sin embargo, la pérdida medida es pequeña. Con los objetivos normalizados por el
+ideal y el nadir de la unión de ambas fronteras, el hipervolumen es 0,919 para la
+suma ponderada y 0,927 para la $\varepsilon$-restricción, menos de 1\,\% de
+diferencia, y el IGD es 0,014. El hipervolumen premia cubrir la forma general de la
+frontera y casi no castiga huecos poco profundos. Por eso conviene leerlo junto
+con los huecos: con estos 51 pesos, un gestor que busque 28\,\% de retorno solo
+recibe portafolios de 26,9\,\% o de 30,7\,\%, aunque el indicador diga que la
+frontera está casi completa. La rodilla de $N=30$, en cambio, es un punto soportado, así
+que quien solo busque ese compromiso no pierde nada por usar el método sencillo.
+
+En $N=100$ la suma ponderada tiene incluso un hipervolumen ligeramente mayor
+(0,981 frente a 0,980). Esto no contradice que el otro método sea exacto: cada
+punto de la $\varepsilon$-restricción es óptimo, pero con 20 puntos la malla es
+gruesa y el indicador depende también de dónde caen. Las diferencias de
+hipervolumen de ese tamaño no deben interpretarse como ventaja de un método.
+
+\subsection{El costo de la garantía}
+El tiempo medio por subproblema pasa de 0,42~s con $N=30$ a 3,98~s con $N=100$, y en
+$N=100$ el más lento tarda 18,3~s. Todos se cierran dentro de la brecha pedida. En
+estos tamaños el método exacto es una opción práctica, en línea con lo que
+reportan Bertsimas y Cory-Wright~\cite{bertsimas2022} para universos mucho
+mayores con un algoritmo especializado. La diferencia es que aquí se usa un solver
+de propósito general y que el costo se multiplica por el número de puntos de la
+frontera. Los puntos de bajo riesgo son los más lentos. Una explicación posible es que allí muchas
+combinaciones de acciones poco volátiles dan varianzas parecidas y cuesta más
+descartarlas.
+
+\subsection{NSGA-II frente a la frontera exacta}
+\pendiente{Integrante 3, cuando el Integrante 2 tenga la tabla: ¿pierde calidad
+NSGA-II al pasar de $N=30$ a $N=100$, como reportan \cite{kaucic2019} y
+\cite{ramezani2026} para las configuraciones estándar? ¿Falla más en bajo riesgo
+que en alto retorno, como en \cite{ikhlef2023}? ¿Encuentra los puntos no
+soportados? Aclarar que esos trabajos usan otras medidas de riesgo, otras cotas u
+otra frontera de referencia.}
+
+\subsection{Alcance y limitaciones}
+La comparación con la literatura es cualitativa. Los trabajos citados usan otros
+mercados, otros valores de $K$ y otras cotas, de modo que sus cifras no son
+comparables una a una con las nuestras. Además, el número de puntos no soportados
+depende de la malla: con 20 puntos en $N=60$ y $N=100$ se ven 2 y 1, y eso no
+prueba que esas fronteras sean más convexas. Por último, la frontera es exacta
+respecto a $\mu$ y $\Sigma$ estimados con datos de 2013 a 2017. Que un portafolio
+sea óptimo con esas estimaciones no garantiza que lo sea después.
+\pendiente{Integrante 3 con Integrante 4: contrastar la evaluación fuera de
+muestra con \cite{brito2014}, donde portafolios de pocas acciones superan a
+la estrategia de pesos iguales.}
