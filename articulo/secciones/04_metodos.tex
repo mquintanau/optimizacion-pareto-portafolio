@@ -53,7 +53,63 @@ automáticas en \texttt{tests/}).
 
 % Integrante 2
 \subsection{Metaheurística: NSGA-II}
-\pendiente{Integrante 2: codificación, operador de reparación para cardinalidad y cotas, cruce y mutación, tamaño de población, generaciones, semillas, implementación (pymoo~\cite{blank2020}) y por qué estos parámetros. Referencia del algoritmo:~\cite{deb2002}.}
+Como punto de comparación se usa NSGA-II~\cite{deb2002}, implementado con
+pymoo~\cite{blank2020}. Cada individuo es un vector real $x\in[0,1]^N$ y los
+dos objetivos se minimizan como $F=(x^\top\Sigma x,\,-\mu^\top x)$. El cruce SBX y
+la mutación polinomial no respetan la cardinalidad ni las cotas, así que, como
+en~\cite{chang2000}, se usa un \emph{operador de reparación} antes de evaluar
+cada individuo:
+\begin{enumerate}
+\item se conservan los $K$ valores más grandes de $x$ y el resto se pone en cero;
+\item se normalizan los conservados y se descartan los que pesen menos de
+$\ell/2$, sin bajar de $\lceil 1/u\rceil$ activos. Esto permite portafolios
+con menos de $K$ acciones, que son los que aparecen en la zona de alto retorno;
+\item los pesos que quedan se llevan a $[\ell,u]$ con suma 1: se recortan en las
+cotas y lo que sobra o falta se reparte entre los pesos que no están en la
+cota, y se repite hasta que la suma es 1.
+\end{enumerate}
+El vector reparado reemplaza al original en la población, de modo que todos
+los individuos son factibles (se verifica con la misma función de factibilidad
+del modelo exacto). La población inicial se arma escogiendo $K$ acciones al
+azar con pesos aleatorios, porque con un muestreo uniforme en $[0,1]^N$ casi
+todos los individuos quedan, después de reparar, cerca de pesos iguales.
+
+Se usa una población de 100 individuos y 300 generaciones, con los valores
+por defecto de pymoo para los operadores: SBX con probabilidad 0,9 y
+$\eta_c=15$, y mutación polinomial con probabilidad $1/N$ por variable y
+$\eta_m=20$. Con 100 individuos la población final da hasta 100 puntos de la
+frontera, el doble de la malla de la $\varepsilon$-restricción. Las 300
+generaciones se escogieron con una prueba en $N=30$: al pasar de 100 a 300 y a
+600 generaciones el hipervolumen solo cambió en la cuarta cifra decimal. Como el
+método es estocástico, cada instancia se corre con 10 semillas (0 a 9) y se
+reporta la media y la desviación estándar. La salida de cada corrida son los
+puntos no dominados de la población final.
 
 \subsection{Métricas de comparación}
-\pendiente{Integrante 2: hipervolumen~\cite{zitzler1999} e IGD con objetivos normalizados por el ideal y el nadir de la unión de las fronteras, punto de referencia $(1{,}1;\,1{,}1)$, número de puntos no dominados y tiempo de cómputo. Las funciones ya están en \texttt{pareto.py}.}
+Las fronteras de los tres métodos se comparan en la misma instancia y con la
+misma escala. Para cada $N$ se calcula el ideal $z^I$ y el nadir $z^N$ de la
+unión de todas las fronteras (exacta, suma ponderada y las 10 corridas de
+NSGA-II), y cada objetivo se normaliza como $(f-z^I)/(z^N-z^I)$. Sobre esa
+escala se miden:
+\begin{itemize}
+\item \textbf{Puntos no dominados} distintos que entrega el método.
+\item \textbf{Hipervolumen} (HV)~\cite{zitzler1999}: área dominada por la
+frontera y acotada por el punto de referencia $(1{,}1;\,1{,}1)$. Mide a la vez
+cercanía y cubrimiento; mayor es mejor. Depende del número de puntos, así que una
+malla más fina de la $\varepsilon$-restricción también tendría más HV.
+\item \textbf{IGD} (distancia generacional invertida): promedio, sobre los
+puntos de la frontera exacta, de la distancia al punto más cercano del método.
+Mide qué tan bien se cubre la frontera exacta; menor es mejor y vale 0 para la
+propia $\varepsilon$-restricción.
+\item \textbf{Brecha de riesgo}: para cada punto exacto $(f_1^*,R^*)$ se busca el
+portafolio del método con retorno al menos $R^*$ y menor riesgo $f_1$, y se
+calcula $f_1/f_1^*-1$. Es la varianza de más que pagaría el gestor si pide
+el retorno $R^*$ y se queda con lo que ofrece el método. Se reporta la media y
+el máximo sobre la frontera.
+\item \textbf{Tiempo} total de la corrida y tiempo por punto de la frontera.
+\end{itemize}
+Los tiempos de los métodos exactos son los de la Sección~\ref{sec:resultados}
+(SCIP con un hilo). NSGA-II se corrió en otro computador que resultó unas 2,5
+veces más lento: allí la misma $\varepsilon$-restricción con $N=30$ tardó
+52,8~s en lugar de 21,1~s. Por eso la ventaja en tiempo de NSGA-II que se
+reporta es, si acaso, menor que la real.

@@ -1,0 +1,33 @@
+[NSGA-II] N30_K5, población 100, 300 generaciones, 10 semillas
+  semilla 0: 100 puntos no dominados en 1.8 s, retorno 7.8% a 45.6%
+  semilla 1: 100 puntos no dominados en 1.8 s, retorno 9.1% a 45.6%
+  semilla 2: 100 puntos no dominados en 2.3 s, retorno 9.2% a 45.6%
+  semilla 3: 100 puntos no dominados en 2.9 s, retorno 9.0% a 45.6%
+  semilla 4: 100 puntos no dominados en 1.8 s, retorno 8.1% a 45.6%
+  semilla 5: 100 puntos no dominados en 2.8 s, retorno 9.1% a 45.6%
+  semilla 6: 100 puntos no dominados en 2.9 s, retorno 7.8% a 45.6%
+  semilla 7: 100 puntos no dominados en 2.4 s, retorno 7.7% a 45.6%
+  semilla 8: 100 puntos no dominados en 2.0 s, retorno 9.3% a 45.6%
+  semilla 9: 100 puntos no dominados en 2.1 s, retorno 8.1% a 45.6%
+[NSGA-II] N60_K5, población 100, 300 generaciones, 10 semillas
+  semilla 0: 100 puntos no dominados en 2.7 s, retorno 7.3% a 46.8%
+  semilla 1: 100 puntos no dominados en 2.1 s, retorno 7.3% a 46.8%
+  semilla 2: 100 puntos no dominados en 2.1 s, retorno 6.4% a 46.8%
+  semilla 3: 100 puntos no dominados en 2.1 s, retorno 9.4% a 46.8%
+  semilla 4: 100 puntos no dominados en 2.0 s, retorno 10.3% a 46.8%
+  semilla 5: 100 puntos no dominados en 2.2 s, retorno 7.3% a 46.8%
+  semilla 6: 100 puntos no dominados en 2.1 s, retorno 7.2% a 46.8%
+  semilla 7: 100 puntos no dominados en 2.1 s, retorno 7.2% a 46.8%
+  semilla 8: 100 puntos no dominados en 2.4 s, retorno 10.2% a 46.8%
+  semilla 9: 100 puntos no dominados en 2.2 s, retorno 8.3% a 46.8%
+[NSGA-II] N100_K5, población 100, 300 generaciones, 10 semillas
+  semilla 0: 100 puntos no dominados en 2.5 s, retorno 11.4% a 56.2%
+  semilla 1: 100 puntos no dominados en 3.0 s, retorno 11.1% a 56.2%
+  semilla 2: 100 puntos no dominados en 3.8 s, retorno 13.1% a 56.2%
+  semilla 3: 100 puntos no dominados en 3.7 s, retorno 13.4% a 56.2%
+  semilla 4: 100 puntos no dominados en 2.9 s, retorno 11.4% a 56.2%
+  semilla 5: 100 puntos no dominados en 2.6 s, retorno 13.6% a 56.2%
+  semilla 6: 100 puntos no dominados en 2.9 s, retorno 12.9% a 56.2%
+  semilla 7: 100 puntos no dominados en 2.6 s, retorno 10.7% a 56.2%
+  semilla 8: 100 puntos no dominados en 2.6 s, retorno 11.0% a 56.2%
+  semilla 9: 100 puntos no dominados en 2.7 s, retorno 12.5% a 56.2%
