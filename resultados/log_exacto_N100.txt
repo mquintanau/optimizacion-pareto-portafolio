@@ -1,0 +1,70 @@
+[ε-restricción] 20 puntos, N100_K5
+  eps=0.1063  vol=0.1081  ret=0.1063  optimal    18.31s  T 26%, PEP 25%, MCD 23%, LMT 15%, ESRX 11%
+  eps=0.1303  vol=0.1092  ret=0.1303  optimal    15.00s  T 22%, PEP 22%, LMT 22%, MCD 19%, COST 14%
+  eps=0.1543  vol=0.1110  ret=0.1543  optimal    12.70s  LMT 25%, PEP 25%, T 20%, MCD 18%, UNH 12%
+  eps=0.1783  vol=0.1134  ret=0.1783  gaplimit   10.18s  LMT 27%, MO 23%, T 22%, MCD 20%, CHTR 8%
+  eps=0.2023  vol=0.1159  ret=0.2023  optimal     6.93s  LMT 29%, MO 24%, T 21%, MCD 19%, NVDA 8%
+  eps=0.2263  vol=0.1191  ret=0.2263  optimal     5.49s  LMT 32%, MO 25%, T 19%, COST 16%, NVDA 9%
+  eps=0.2503  vol=0.1219  ret=0.2503  optimal     2.16s  LMT 32%, MO 29%, T 20%, CHTR 10%, NVDA 9%
+  eps=0.2742  vol=0.1257  ret=0.2742  optimal     1.39s  LMT 31%, MO 29%, JNJ 18%, CHTR 11%, NVDA 11%
+  eps=0.2982  vol=0.1296  ret=0.2982  optimal     1.32s  LMT 34%, MO 33%, UNH 12%, CHTR 11%, NVDA 10%
+  eps=0.3222  vol=0.1347  ret=0.3222  optimal     0.85s  LMT 34%, MO 27%, NVDA 15%, CHTR 13%, UNH 11%
+  eps=0.3462  vol=0.1413  ret=0.3462  optimal     1.08s  LMT 38%, MO 25%, NVDA 17%, CHTR 14%, NFLX 5%
+  eps=0.3702  vol=0.1493  ret=0.3702  optimal     0.78s  LMT 37%, NVDA 21%, MO 19%, CHTR 16%, NFLX 7%
+  eps=0.3942  vol=0.1589  ret=0.3942  optimal     0.74s  LMT 37%, NVDA 25%, CHTR 17%, MO 13%, NFLX 8%
+  eps=0.4182  vol=0.1679  ret=0.4182  optimal     0.71s  LMT 40%, NVDA 24%, CHTR 19%, FB 9%, NFLX 8%
+  eps=0.4422  vol=0.1789  ret=0.4422  optimal     0.55s  LMT 33%, NVDA 31%, CHTR 18%, FB 10%, NFLX 9%
+  eps=0.4662  vol=0.1919  ret=0.4662  optimal     0.36s  NVDA 36%, LMT 25%, CHTR 18%, FB 11%, NFLX 10%
+  eps=0.4902  vol=0.2065  ret=0.4902  optimal     0.77s  NVDA 39%, CHTR 19%, LMT 18%, AVGO 13%, NFLX 12%
+  eps=0.5142  vol=0.2213  ret=0.5142  gaplimit    0.21s  NVDA 38%, CHTR 25%, AVGO 13%, FB 13%, NFLX 11%
+  eps=0.5381  vol=0.2412  ret=0.5381  gaplimit    0.08s  NVDA 40%, AVGO 23%, NFLX 18%, FB 10%, CHTR 9%
+  eps=0.5621  vol=0.2849  ret=0.5621  gaplimit    0.04s  NVDA 40%, NFLX 40%, AVGO 20%
+[suma ponderada] 21 pesos
+  w=0.000  vol=0.2849  ret=0.5621    0.07s  NVDA 40%, NFLX 40%, AVGO 20%
+  w=0.050  vol=0.2849  ret=0.5621    0.04s  NVDA 40%, NFLX 40%, AVGO 20%
+  w=0.100  vol=0.2718  ret=0.5585    0.04s  NVDA 40%, NFLX 30%, AVGO 30%
+  w=0.150  vol=0.2616  ret=0.5531    0.06s  NVDA 40%, AVGO 30%, NFLX 24%, FB 6%
+  w=0.200  vol=0.2446  ret=0.5410    0.06s  NVDA 40%, AVGO 24%, NFLX 19%, FB 10%, CHTR 7%
+  w=0.250  vol=0.2336  ret=0.5312    0.07s  NVDA 40%, AVGO 19%, NFLX 16%, CHTR 14%, FB 11%
+  w=0.300  vol=0.2279  ret=0.5246    0.09s  NVDA 40%, CHTR 19%, AVGO 16%, NFLX 13%, FB 12%
+  w=0.350  vol=0.2246  ret=0.5199    0.27s  NVDA 40%, CHTR 22%, AVGO 14%, FB 12%, NFLX 12%
+  w=0.400  vol=0.1937  ret=0.4694    0.20s  NVDA 37%, LMT 24%, CHTR 18%, FB 11%, NFLX 10%
+  w=0.450  vol=0.1808  ret=0.4460    0.29s  LMT 32%, NVDA 31%, CHTR 18%, FB 10%, NFLX 9%
+  w=0.500  vol=0.1715  ret=0.4267    0.63s  LMT 38%, NVDA 27%, CHTR 18%, FB 9%, NFLX 8%
+  w=0.550  vol=0.1546  ret=0.3838    0.94s  LMT 38%, NVDA 23%, CHTR 17%, MO 15%, NFLX 8%
+  w=0.600  vol=0.1466  ret=0.3626    1.49s  LMT 38%, MO 21%, NVDA 20%, CHTR 15%, NFLX 6%
+  w=0.650  vol=0.1399  ret=0.3415    0.99s  LMT 36%, MO 27%, NVDA 17%, CHTR 14%, FB 7%
+  w=0.700  vol=0.1337  ret=0.3182    1.34s  LMT 34%, MO 28%, NVDA 14%, CHTR 13%, UNH 12%
+  w=0.750  vol=0.1311  ret=0.3062    2.22s  LMT 34%, MO 31%, UNH 12%, CHTR 12%, NVDA 12%
+  w=0.800  vol=0.1232  ret=0.2593    3.10s  LMT 33%, MO 29%, T 18%, CHTR 10%, NVDA 10%
+  w=0.850  vol=0.1157  ret=0.2004    8.54s  LMT 29%, MO 24%, T 21%, MCD 19%, NVDA 8%
+  w=0.900  vol=0.1102  ret=0.1454   17.36s  PEP 25%, T 22%, LMT 22%, MCD 20%, UNH 11%
+  w=0.950  vol=0.1082  ret=0.1144   15.50s  PEP 25%, T 25%, MCD 21%, LMT 18%, ESRX 11%
+  w=1.000  vol=0.1081  ret=0.1063   17.94s  T 26%, PEP 25%, MCD 23%, LMT 15%, ESRX 11%
+{
+  "instancia": "N100_K5",
+  "K": 5,
+  "l": 0.05,
+  "u": 0.4,
+  "epsilon": {
+    "subproblemas": 20,
+    "no_dominados": 20,
+    "no_soportados": 1,
+    "tiempo_total_s": 79.75,
+    "tiempo_medio_s": 3.982,
+    "gap_max": 3.792359803364524e-05,
+    "hipervolumen": 0.9798,
+    "optimos": 20
+  },
+  "suma_ponderada": {
+    "subproblemas": 21,
+    "puntos_distintos": 21,
+    "tiempo_total_s": 71.26,
+    "hipervolumen": 0.9813
+  },
+  "rodilla": {
+    "volatilidad": 0.16792521471457644,
+    "retorno": 0.41818826133992326,
+    "portafolio": "LMT 40%, NVDA 24%, CHTR 19%, FB 9%, NFLX 8%"
+  }
+}

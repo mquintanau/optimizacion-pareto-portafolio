@@ -1,0 +1,7 @@
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.8
+pyscipopt>=5.0   # SCIP: MIQP exacto (ε-restricción y suma ponderada)
+pymoo>=0.6.1     # NSGA-II
+kagglehub>=0.3   # descarga del dataset
+pytest>=8

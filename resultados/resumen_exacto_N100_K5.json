@@ -1,0 +1,27 @@
+{
+  "instancia": "N100_K5",
+  "K": 5,
+  "l": 0.05,
+  "u": 0.4,
+  "epsilon": {
+    "subproblemas": 20,
+    "no_dominados": 20,
+    "no_soportados": 1,
+    "tiempo_total_s": 79.75,
+    "tiempo_medio_s": 3.982,
+    "gap_max": 3.792359803364524e-05,
+    "hipervolumen": 0.9798,
+    "optimos": 20
+  },
+  "suma_ponderada": {
+    "subproblemas": 21,
+    "puntos_distintos": 21,
+    "tiempo_total_s": 71.26,
+    "hipervolumen": 0.9813
+  },
+  "rodilla": {
+    "volatilidad": 0.16792521471457644,
+    "retorno": 0.41818826133992326,
+    "portafolio": "LMT 40%, NVDA 24%, CHTR 19%, FB 9%, NFLX 8%"
+  }
+}

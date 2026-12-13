@@ -1,0 +1,27 @@
+{
+  "instancia": "N30_K5",
+  "K": 5,
+  "l": 0.05,
+  "u": 0.4,
+  "epsilon": {
+    "subproblemas": 50,
+    "no_dominados": 50,
+    "no_soportados": 10,
+    "tiempo_total_s": 21.07,
+    "tiempo_medio_s": 0.42,
+    "gap_max": 9.858700896872921e-05,
+    "hipervolumen": 0.9269,
+    "optimos": 50
+  },
+  "suma_ponderada": {
+    "subproblemas": 51,
+    "puntos_distintos": 46,
+    "tiempo_total_s": 15.4,
+    "hipervolumen": 0.9195
+  },
+  "rodilla": {
+    "volatilidad": 0.18516261524052954,
+    "retorno": 0.3169664497890547,
+    "portafolio": "CMCSA 29%, FB 22%, MSFT 19%, AGN 16%, NFLX 15%"
+  }
+}

@@ -1,0 +1,49 @@
+\section{Resultados}
+\label{sec:resultados}
+
+\subsection{Frontera exacta (resultado preliminar, Integrante 1)}
+La Fig.~\ref{fig:exacta} muestra la frontera obtenida con 50 subproblemas de
+$\varepsilon$-restricción sobre la instancia $N=30$, $K=5$, $\ell=0{,}05$,
+$u=0{,}40$. Los 50 puntos son no dominados y se resolvieron a optimalidad
+(brecha relativa $\le 10^{-4}$) en 21,1~s en total (0,42~s por punto).
+De ellos, 10 (20\,\%) no son soportados: están por encima de la envolvente
+convexa de la frontera y ninguna suma ponderada los puede encontrar. En efecto,
+con 51 pesos la suma ponderada solo produjo 46 puntos distintos y dejó huecos
+visibles entre 13\,\% y 16\,\% de retorno y alrededor de 29\,\% y 37\,\%.
+La frontera con cardinalidad queda por debajo de la de Markowitz sin
+cardinalidad: limitar a cinco activos cuesta diversificación, sobre todo en
+la zona de bajo riesgo.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{frontera_exacta_N30_K5}
+\caption{Frontera de Pareto exacta ($\varepsilon$-restricción) para $N=30$,
+$K=5$. Los círculos vacíos son puntos no soportados; los cuadrados son las
+soluciones de la suma ponderada con 51 pesos.}
+\label{fig:exacta}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Costo del método exacto según el tamaño del universo ($K=5$).}
+\label{tab:escala}
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & subproblemas & s/punto & brecha máx. & no soportados\\
+\midrule
+30  & 50 & 0,42 & $9{,}9\times10^{-5}$ & 10\\
+60  & 20 & 1,38 & $4{,}0\times10^{-5}$ & 2\\
+100 & 20 & 3,98 & $3{,}8\times10^{-5}$ & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:escala} muestra que el tiempo por subproblema crece casi
+diez veces al pasar de 30 a 100 acciones, aunque todos los puntos siguen
+resolviéndose a optimalidad. Con mallas de 20 puntos en $N=60$ y $N=100$
+se detectan menos puntos no soportados. Eso no quiere decir que la frontera
+sea más convexa: una malla más gruesa ve menos saltos. \pendiente{Integrante 4:
+confirmar con 50 puntos si alcanza el tiempo.}
+
+\subsection{Comparación de métodos}
+\pendiente{Integrante 2: tabla con puntos no dominados, hipervolumen, IGD frente a la $\varepsilon$-restricción, tiempo total y por punto, brecha, para $N=30,60,100$; NSGA-II con media $\pm$ desviación sobre 10 semillas. Figura con las tres fronteras superpuestas y figura de tiempo frente a $N$.}

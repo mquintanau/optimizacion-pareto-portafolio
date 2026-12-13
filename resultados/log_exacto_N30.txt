@@ -1,0 +1,132 @@
+[ε-restricción] 50 puntos, N30_K5
+  eps=0.0779  vol=0.1139  ret=0.0779  optimal     0.40s  T 28%, PG 27%, JNJ 24%, PFE 12%, AAPL 8%
+  eps=0.0856  vol=0.1144  ret=0.0856  optimal     0.54s  JNJ 30%, T 25%, PG 24%, AAPL 11%, PFE 10%
+  eps=0.0933  vol=0.1147  ret=0.0933  optimal     0.56s  JNJ 29%, T 27%, PG 26%, CMCSA 10%, AAPL 9%
+  eps=0.1010  vol=0.1153  ret=0.1010  optimal     0.55s  JNJ 30%, T 24%, PG 22%, CMCSA 13%, AAPL 11%
+  eps=0.1087  vol=0.1164  ret=0.1087  optimal     0.70s  JNJ 32%, T 22%, PG 19%, DIS 16%, AAPL 12%
+  eps=0.1165  vol=0.1175  ret=0.1165  optimal     0.82s  JNJ 31%, T 24%, PG 24%, CMCSA 14%, FB 7%
+  eps=0.1242  vol=0.1187  ret=0.1242  optimal     0.88s  JNJ 31%, T 23%, PG 22%, CMCSA 16%, FB 9%
+  eps=0.1319  vol=0.1202  ret=0.1319  optimal     0.80s  JNJ 31%, T 22%, PG 20%, CMCSA 17%, FB 10%
+  eps=0.1396  vol=0.1219  ret=0.1396  optimal     0.89s  JNJ 31%, T 20%, DIS 19%, PG 18%, FB 11%
+  eps=0.1473  vol=0.1234  ret=0.1473  optimal     1.00s  JNJ 37%, T 25%, CMCSA 18%, AAPL 11%, FB 9%
+  eps=0.1550  vol=0.1251  ret=0.1550  optimal     1.02s  JNJ 37%, T 23%, CMCSA 19%, AAPL 12%, FB 10%
+  eps=0.1627  vol=0.1267  ret=0.1627  optimal     1.06s  JNJ 40%, T 27%, CMCSA 19%, FB 9%, NFLX 6%
+  eps=0.1704  vol=0.1284  ret=0.1704  optimal     0.67s  JNJ 40%, T 25%, CMCSA 19%, FB 10%, NFLX 7%
+  eps=0.1781  vol=0.1304  ret=0.1781  optimal     0.73s  JNJ 39%, T 23%, CMCSA 20%, FB 11%, NFLX 7%
+  eps=0.1859  vol=0.1326  ret=0.1859  optimal     0.70s  JNJ 39%, CMCSA 21%, T 20%, FB 12%, NFLX 8%
+  eps=0.1936  vol=0.1349  ret=0.1936  optimal     0.55s  JNJ 38%, CMCSA 22%, T 19%, FB 13%, NFLX 9%
+  eps=0.2013  vol=0.1375  ret=0.2013  optimal     0.71s  JNJ 38%, CMCSA 23%, T 17%, FB 14%, NFLX 9%
+  eps=0.2090  vol=0.1399  ret=0.2090  optimal     0.52s  JNJ 40%, CMCSA 28%, AAPL 14%, FB 11%, NFLX 7%
+  eps=0.2167  vol=0.1421  ret=0.2167  optimal     0.74s  JNJ 40%, CMCSA 26%, AAPL 13%, FB 12%, NFLX 8%
+  eps=0.2244  vol=0.1447  ret=0.2244  optimal     0.49s  JNJ 40%, CMCSA 25%, MSFT 14%, FB 12%, NFLX 9%
+  eps=0.2321  vol=0.1473  ret=0.2321  optimal     0.31s  JNJ 40%, CMCSA 23%, FB 14%, MSFT 14%, NFLX 10%
+  eps=0.2398  vol=0.1502  ret=0.2398  optimal     0.39s  JNJ 37%, CMCSA 23%, FB 15%, MSFT 14%, NFLX 10%
+  eps=0.2476  vol=0.1533  ret=0.2476  optimal     0.52s  JNJ 34%, CMCSA 24%, FB 16%, MSFT 14%, NFLX 11%
+  eps=0.2553  vol=0.1566  ret=0.2553  optimal     0.53s  JNJ 32%, CMCSA 24%, FB 17%, MSFT 15%, NFLX 12%
+  eps=0.2630  vol=0.1601  ret=0.2630  optimal     0.41s  JNJ 29%, CMCSA 25%, FB 18%, MSFT 15%, NFLX 13%
+  eps=0.2707  vol=0.1637  ret=0.2707  optimal     0.48s  JNJ 29%, CMCSA 26%, FB 19%, NFLX 13%, AGN 12%
+  eps=0.2784  vol=0.1674  ret=0.2784  optimal     0.47s  CMCSA 27%, JNJ 27%, FB 20%, NFLX 14%, AGN 13%
+  eps=0.2861  vol=0.1712  ret=0.2861  gaplimit    0.39s  CMCSA 26%, JNJ 24%, FB 21%, NFLX 15%, AGN 14%
+  eps=0.2938  vol=0.1749  ret=0.2938  optimal     0.30s  CMCSA 36%, MSFT 20%, FB 17%, AGN 15%, NFLX 11%
+  eps=0.3015  vol=0.1780  ret=0.3015  optimal     0.42s  CMCSA 34%, MSFT 20%, FB 19%, AGN 15%, NFLX 12%
+  eps=0.3093  vol=0.1814  ret=0.3093  optimal     0.22s  CMCSA 31%, FB 20%, MSFT 19%, AGN 16%, NFLX 13%
+  eps=0.3170  vol=0.1852  ret=0.3170  optimal     0.16s  CMCSA 29%, FB 22%, MSFT 19%, AGN 16%, NFLX 15%
+  eps=0.3247  vol=0.1892  ret=0.3247  optimal     0.21s  CMCSA 27%, FB 23%, MSFT 18%, AGN 16%, NFLX 16%
+  eps=0.3324  vol=0.1934  ret=0.3324  optimal     0.25s  FB 25%, CMCSA 24%, MSFT 18%, NFLX 17%, AGN 16%
+  eps=0.3401  vol=0.1980  ret=0.3401  optimal     0.17s  FB 26%, CMCSA 22%, NFLX 18%, MSFT 18%, AGN 16%
+  eps=0.3478  vol=0.2027  ret=0.3478  optimal     0.19s  FB 27%, CMCSA 20%, NFLX 19%, MSFT 17%, AGN 17%
+  eps=0.3555  vol=0.2077  ret=0.3555  optimal     0.22s  FB 29%, NFLX 20%, CMCSA 17%, AGN 17%, MSFT 16%
+  eps=0.3632  vol=0.2129  ret=0.3632  optimal     0.25s  FB 30%, NFLX 21%, AGN 17%, MSFT 16%, CMCSA 15%
+  eps=0.3710  vol=0.2183  ret=0.3710  optimal     0.15s  FB 32%, NFLX 23%, AGN 18%, MSFT 15%, CMCSA 13%
+  eps=0.3787  vol=0.2233  ret=0.3787  gaplimit    0.16s  FB 29%, NFLX 21%, AGN 20%, MSFT 19%, AMZN 12%
+  eps=0.3864  vol=0.2285  ret=0.3864  gaplimit    0.12s  FB 31%, NFLX 22%, AGN 19%, MSFT 16%, AMZN 11%
+  eps=0.3941  vol=0.2340  ret=0.3941  gaplimit    0.07s  FB 32%, NFLX 24%, AGN 19%, MSFT 14%, AMZN 11%
+  eps=0.4018  vol=0.2398  ret=0.4018  gaplimit    0.11s  FB 34%, NFLX 25%, AGN 18%, MSFT 11%, AMZN 11%
+  eps=0.4095  vol=0.2459  ret=0.4095  gaplimit    0.02s  FB 36%, NFLX 27%, AGN 17%, AMZN 11%, MSFT 9%
+  eps=0.4172  vol=0.2523  ret=0.4172  gaplimit    0.02s  FB 38%, NFLX 29%, AGN 17%, AMZN 10%, MSFT 6%
+  eps=0.4249  vol=0.2590  ret=0.4249  optimal     0.06s  FB 40%, NFLX 30%, AGN 16%, AMZN 9%, MSFT 5%
+  eps=0.4326  vol=0.2658  ret=0.4326  gaplimit    0.06s  FB 40%, NFLX 32%, AGN 17%, AMZN 11%
+  eps=0.4404  vol=0.2731  ret=0.4404  gaplimit    0.01s  FB 40%, NFLX 35%, AGN 15%, AMZN 10%
+  eps=0.4481  vol=0.2810  ret=0.4481  gaplimit    0.01s  FB 40%, NFLX 39%, AGN 13%, AMZN 9%
+  eps=0.4558  vol=0.2925  ret=0.4558  gaplimit    0.01s  FB 40%, NFLX 40%, AMZN 20%
+[suma ponderada] 51 pesos
+  w=0.000  vol=0.2925  ret=0.4558    0.01s  NFLX 40%, FB 40%, AMZN 20%
+  w=0.020  vol=0.2925  ret=0.4558    0.01s  FB 40%, NFLX 40%, AMZN 20%
+  w=0.040  vol=0.2925  ret=0.4558    0.01s  FB 40%, NFLX 40%, AMZN 20%
+  w=0.060  vol=0.2925  ret=0.4558    0.01s  FB 40%, NFLX 40%, AMZN 20%
+  w=0.080  vol=0.2925  ret=0.4558    0.01s  FB 40%, NFLX 40%, AMZN 20%
+  w=0.100  vol=0.2925  ret=0.4558    0.01s  FB 40%, NFLX 40%, AMZN 20%
+  w=0.120  vol=0.2925  ret=0.4558    0.01s  FB 40%, NFLX 40%, AMZN 20%
+  w=0.140  vol=0.2882  ret=0.4538    0.01s  NFLX 40%, FB 40%, AMZN 15%, AGN 5%
+  w=0.160  vol=0.2876  ret=0.4534    0.01s  NFLX 40%, FB 40%, AMZN 14%, AGN 6%
+  w=0.180  vol=0.2862  ret=0.4526    0.01s  NFLX 40%, FB 40%, AMZN 12%, AGN 8%
+  w=0.200  vol=0.2853  ret=0.4519    0.01s  NFLX 40%, FB 40%, AMZN 11%, AGN 9%
+  w=0.220  vol=0.2846  ret=0.4514    0.01s  NFLX 40%, FB 40%, AGN 11%, AMZN 9%
+  w=0.240  vol=0.2826  ret=0.4495    0.01s  FB 40%, NFLX 39%, AGN 12%, AMZN 9%
+  w=0.260  vol=0.2742  ret=0.4415    0.01s  FB 40%, NFLX 36%, AGN 14%, AMZN 10%
+  w=0.280  vol=0.2676  ret=0.4346    0.02s  FB 40%, NFLX 33%, AGN 16%, AMZN 11%
+  w=0.300  vol=0.2571  ret=0.4229    0.03s  FB 39%, NFLX 30%, AGN 16%, AMZN 10%, MSFT 5%
+  w=0.320  vol=0.2483  ret=0.4123    0.02s  FB 37%, NFLX 28%, AGN 17%, AMZN 11%, MSFT 8%
+  w=0.340  vol=0.2401  ret=0.4022    0.05s  FB 34%, NFLX 25%, AGN 18%, MSFT 11%, AMZN 11%
+  w=0.360  vol=0.2334  ret=0.3932    0.07s  FB 32%, NFLX 24%, AGN 19%, MSFT 14%, AMZN 11%
+  w=0.380  vol=0.2275  ret=0.3850    0.17s  FB 30%, NFLX 22%, AGN 19%, MSFT 17%, AMZN 11%
+  w=0.400  vol=0.2120  ret=0.3619    0.15s  FB 30%, NFLX 21%, AGN 17%, MSFT 16%, CMCSA 15%
+  w=0.420  vol=0.2053  ret=0.3518    0.14s  FB 28%, NFLX 20%, CMCSA 18%, AGN 17%, MSFT 17%
+  w=0.440  vol=0.1995  ret=0.3426    0.18s  FB 26%, CMCSA 21%, NFLX 18%, MSFT 17%, AGN 17%
+  w=0.460  vol=0.1945  ret=0.3342    0.21s  FB 25%, CMCSA 24%, MSFT 18%, NFLX 17%, AGN 16%
+  w=0.480  vol=0.1904  ret=0.3270    0.15s  CMCSA 26%, FB 24%, MSFT 18%, AGN 16%, NFLX 16%
+  w=0.500  vol=0.1866  ret=0.3199    0.20s  CMCSA 28%, FB 22%, MSFT 19%, AGN 16%, NFLX 15%
+  w=0.520  vol=0.1833  ret=0.3132    0.44s  CMCSA 30%, FB 21%, MSFT 19%, AGN 16%, NFLX 14%
+  w=0.540  vol=0.1805  ret=0.3072    0.47s  CMCSA 32%, FB 20%, MSFT 20%, AGN 16%, NFLX 13%
+  w=0.560  vol=0.1627  ret=0.2686    0.56s  JNJ 30%, CMCSA 26%, FB 19%, NFLX 13%, AGN 12%
+  w=0.580  vol=0.1568  ret=0.2557    0.46s  JNJ 32%, CMCSA 24%, FB 17%, MSFT 15%, NFLX 12%
+  w=0.600  vol=0.1531  ret=0.2472    0.34s  JNJ 34%, CMCSA 24%, FB 16%, MSFT 14%, NFLX 11%
+  w=0.620  vol=0.1505  ret=0.2407    0.33s  JNJ 37%, CMCSA 24%, FB 15%, MSFT 14%, NFLX 11%
+  w=0.640  vol=0.1478  ret=0.2335    0.43s  JNJ 39%, CMCSA 24%, FB 14%, MSFT 14%, NFLX 10%
+  w=0.660  vol=0.1459  ret=0.2282    0.41s  JNJ 40%, CMCSA 24%, MSFT 14%, FB 13%, NFLX 9%
+  w=0.680  vol=0.1425  ret=0.2179    0.58s  JNJ 40%, CMCSA 26%, AAPL 13%, FB 12%, NFLX 9%
+  w=0.700  vol=0.1338  ret=0.1902    0.68s  JNJ 39%, CMCSA 22%, T 19%, FB 12%, NFLX 8%
+  w=0.720  vol=0.1317  ret=0.1831    0.60s  JNJ 39%, T 21%, CMCSA 21%, FB 11%, NFLX 8%
+  w=0.740  vol=0.1299  ret=0.1762    0.72s  JNJ 40%, T 23%, CMCSA 20%, FB 11%, NFLX 7%
+  w=0.760  vol=0.1282  ret=0.1695    0.90s  JNJ 40%, T 25%, CMCSA 19%, FB 10%, NFLX 6%
+  w=0.780  vol=0.1269  ret=0.1637    1.07s  JNJ 40%, T 26%, CMCSA 19%, FB 9%, NFLX 6%
+  w=0.800  vol=0.1198  ret=0.1300    0.82s  JNJ 31%, T 22%, PG 20%, CMCSA 17%, FB 10%
+  w=0.820  vol=0.1188  ret=0.1247    0.64s  JNJ 31%, T 23%, PG 22%, CMCSA 16%, FB 9%
+  w=0.840  vol=0.1181  ret=0.1206    0.72s  JNJ 30%, T 24%, PG 23%, CMCSA 15%, FB 8%
+  w=0.860  vol=0.1156  ret=0.1039    0.50s  JNJ 31%, T 23%, PG 21%, DIS 14%, AAPL 11%
+  w=0.880  vol=0.1153  ret=0.1007    0.60s  JNJ 31%, T 24%, PG 22%, CMCSA 13%, AAPL 10%
+  w=0.900  vol=0.1151  ret=0.0990    0.40s  JNJ 30%, T 24%, PG 23%, CMCSA 12%, AAPL 10%
+  w=0.920  vol=0.1149  ret=0.0970    0.59s  JNJ 30%, T 25%, PG 24%, CMCSA 11%, AAPL 9%
+  w=0.940  vol=0.1140  ret=0.0813    0.42s  T 27%, JNJ 27%, PG 25%, PFE 12%, AAPL 10%
+  w=0.960  vol=0.1140  ret=0.0804    0.33s  T 27%, JNJ 26%, PG 26%, PFE 12%, AAPL 9%
+  w=0.980  vol=0.1140  ret=0.0791    0.43s  T 28%, PG 26%, JNJ 25%, PFE 12%, AAPL 9%
+  w=1.000  vol=0.1139  ret=0.0779    0.40s  T 28%, PG 27%, JNJ 24%, PFE 12%, AAPL 8%
+{
+  "instancia": "N30_K5",
+  "K": 5,
+  "l": 0.05,
+  "u": 0.4,
+  "epsilon": {
+    "subproblemas": 50,
+    "no_dominados": 50,
+    "no_soportados": 10,
+    "tiempo_total_s": 21.07,
+    "tiempo_medio_s": 0.42,
+    "gap_max": 9.858700896872921e-05,
+    "hipervolumen": 0.9269,
+    "optimos": 50
+  },
+  "suma_ponderada": {
+    "subproblemas": 51,
+    "puntos_distintos": 46,
+    "tiempo_total_s": 15.4,
+    "hipervolumen": 0.9195
+  },
+  "rodilla": {
+    "volatilidad": 0.18516261524052954,
+    "retorno": 0.3169664497890547,
+    "portafolio": "CMCSA 29%, FB 22%, MSFT 19%, AGN 16%, NFLX 15%"
+  }
+}
+[referencia] Markowitz sin cardinalidad (solo para la figura)
+Figura: figuras/frontera_exacta_N30_K5.pdf (50 puntos)

@@ -1,0 +1,70 @@
+[ε-restricción] 20 puntos, N60_K5
+  eps=0.0638  vol=0.1088  ret=0.0638  optimal     2.11s  PEP 24%, MCD 24%, T 23%, WMT 15%, PFE 14%
+  eps=0.0851  vol=0.1096  ret=0.0851  optimal     3.43s  PEP 26%, T 25%, MCD 25%, WMT 15%, UNH 9%
+  eps=0.1063  vol=0.1101  ret=0.1063  optimal     3.21s  PEP 26%, T 22%, MCD 22%, JNJ 19%, UNH 10%
+  eps=0.1276  vol=0.1128  ret=0.1276  optimal     2.51s  PEP 31%, MCD 22%, T 20%, UNH 18%, AAPL 9%
+  eps=0.1488  vol=0.1162  ret=0.1488  optimal     3.35s  PEP 31%, MCD 21%, UNH 20%, T 20%, FB 8%
+  eps=0.1701  vol=0.1209  ret=0.1701  optimal     2.66s  PEP 35%, T 21%, UNH 20%, HD 16%, FB 8%
+  eps=0.1913  vol=0.1258  ret=0.1913  optimal     1.73s  PEP 32%, UNH 21%, JNJ 20%, HD 17%, FB 10%
+  eps=0.2126  vol=0.1318  ret=0.2126  optimal     1.77s  PEP 34%, UNH 25%, JNJ 24%, FB 10%, NFLX 7%
+  eps=0.2338  vol=0.1374  ret=0.2338  optimal     1.05s  PEP 36%, UNH 27%, HD 20%, FB 11%, NFLX 6%
+  eps=0.2551  vol=0.1448  ret=0.2551  optimal     0.66s  UNH 29%, PEP 28%, HD 20%, FB 14%, NFLX 8%
+  eps=0.2763  vol=0.1536  ret=0.2763  optimal     1.32s  UNH 33%, PEP 21%, HD 20%, FB 16%, NFLX 10%
+  eps=0.2976  vol=0.1630  ret=0.2976  gaplimit    1.30s  UNH 33%, HD 25%, FB 16%, BA 16%, NFLX 9%
+  eps=0.3188  vol=0.1727  ret=0.3188  optimal     0.77s  UNH 35%, FB 20%, HD 19%, BA 13%, NFLX 13%
+  eps=0.3401  vol=0.1833  ret=0.3401  optimal     0.44s  UNH 39%, FB 21%, HD 17%, NFLX 13%, DAL 10%
+  eps=0.3613  vol=0.1954  ret=0.3613  optimal     0.58s  UNH 40%, FB 23%, NFLX 16%, DAL 12%, MSFT 9%
+  eps=0.3826  vol=0.2079  ret=0.3826  optimal     0.25s  UNH 38%, FB 26%, NFLX 18%, DAL 11%, MU 7%
+  eps=0.4038  vol=0.2246  ret=0.4038  optimal     0.32s  FB 31%, UNH 28%, NFLX 23%, DAL 11%, MU 8%
+  eps=0.4251  vol=0.2450  ret=0.4251  gaplimit    0.08s  FB 35%, NFLX 28%, UNH 18%, DAL 10%, MU 9%
+  eps=0.4463  vol=0.2680  ret=0.4463  gaplimit    0.11s  FB 39%, NFLX 34%, MU 10%, DAL 9%, UNH 8%
+  eps=0.4676  vol=0.2963  ret=0.4676  gaplimit    0.02s  FB 40%, NFLX 40%, MU 20%
+[suma ponderada] 21 pesos
+  w=0.000  vol=0.2963  ret=0.4676    0.03s  NFLX 40%, FB 40%, MU 20%
+  w=0.050  vol=0.2963  ret=0.4676    0.02s  FB 40%, NFLX 40%, MU 20%
+  w=0.100  vol=0.2963  ret=0.4676    0.04s  FB 40%, NFLX 40%, MU 20%
+  w=0.150  vol=0.2911  ret=0.4655    0.03s  NFLX 40%, FB 40%, MU 14%, DAL 6%
+  w=0.200  vol=0.2898  ret=0.4646    0.03s  FB 40%, NFLX 40%, MU 11%, DAL 9%
+  w=0.250  vol=0.2580  ret=0.4374    0.03s  FB 38%, NFLX 31%, UNH 12%, DAL 10%, MU 10%
+  w=0.300  vol=0.2327  ret=0.4127    0.13s  FB 32%, NFLX 25%, UNH 24%, DAL 10%, MU 9%
+  w=0.350  vol=0.2170  ret=0.3947    0.15s  UNH 32%, FB 28%, NFLX 21%, DAL 11%, MU 8%
+  w=0.400  vol=0.2071  ret=0.3815    0.32s  UNH 38%, FB 26%, NFLX 18%, DAL 11%, MU 7%
+  w=0.450  vol=0.2033  ret=0.3756    0.46s  UNH 40%, FB 25%, NFLX 16%, DAL 13%, MU 7%
+  w=0.500  vol=0.1810  ret=0.3357    0.46s  UNH 39%, FB 20%, HD 19%, NFLX 13%, DAL 10%
+  w=0.550  vol=0.1677  ret=0.3084    0.96s  UNH 35%, HD 22%, FB 18%, BA 14%, NFLX 11%
+  w=0.600  vol=0.1499  ret=0.2677    1.06s  UNH 32%, PEP 24%, HD 20%, FB 15%, NFLX 9%
+  w=0.650  vol=0.1421  ret=0.2479    0.74s  PEP 31%, UNH 29%, HD 20%, FB 13%, NFLX 8%
+  w=0.700  vol=0.1361  ret=0.2296    1.38s  PEP 37%, UNH 26%, HD 20%, FB 10%, NFLX 6%
+  w=0.750  vol=0.1254  ret=0.1896    2.14s  PEP 33%, UNH 21%, JNJ 20%, HD 17%, FB 9%
+  w=0.800  vol=0.1166  ret=0.1511    2.11s  PEP 31%, UNH 21%, MCD 20%, T 20%, FB 8%
+  w=0.850  vol=0.1113  ret=0.1191    2.30s  PEP 27%, MCD 20%, T 19%, JNJ 18%, UNH 16%
+  w=0.900  vol=0.1105  ret=0.1126    2.17s  PEP 26%, T 21%, MCD 21%, JNJ 18%, UNH 14%
+  w=0.950  vol=0.1100  ret=0.1062    3.29s  PEP 26%, T 23%, MCD 22%, JNJ 18%, UNH 11%
+  w=1.000  vol=0.1088  ret=0.0638    2.16s  PEP 24%, MCD 24%, T 23%, WMT 15%, PFE 14%
+{
+  "instancia": "N60_K5",
+  "K": 5,
+  "l": 0.05,
+  "u": 0.4,
+  "epsilon": {
+    "subproblemas": 20,
+    "no_dominados": 20,
+    "no_soportados": 2,
+    "tiempo_total_s": 27.73,
+    "tiempo_medio_s": 1.384,
+    "gap_max": 3.9878155435455326e-05,
+    "hipervolumen": 0.9479,
+    "optimos": 20
+  },
+  "suma_ponderada": {
+    "subproblemas": 21,
+    "puntos_distintos": 20,
+    "tiempo_total_s": 20.04,
+    "hipervolumen": 0.9421
+  },
+  "rodilla": {
+    "volatilidad": 0.18334553519914532,
+    "retorno": 0.34007716809098776,
+    "portafolio": "UNH 39%, FB 21%, HD 17%, NFLX 13%, DAL 10%"
+  }
+}

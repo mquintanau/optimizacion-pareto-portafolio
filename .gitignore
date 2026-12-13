@@ -1,0 +1,12 @@
+data/raw/
+__pycache__/
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.DS_Store
+.pytest_cache/

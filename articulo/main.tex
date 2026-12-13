@@ -1,0 +1,55 @@
+% Artículo del Proyecto Final - Optimización 2026, UNAL Bogotá
+% Plantilla IEEE para congresos. Compilar:  latexmk -pdf main.tex
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\graphicspath{{../figuras/}}
+\newcommand{\pendiente}[1]{\textcolor{red}{[PENDIENTE: #1]}}
+
+\begin{document}
+
+\title{Frontera de Pareto riesgo--retorno con restricción de cardinalidad:\\
+$\varepsilon$-restricción exacta frente a suma ponderada y NSGA-II}
+
+\author{
+\IEEEauthorblockN{Integrante 1 \quad Integrante 2 \quad Integrante 3 \quad Integrante 4}
+\IEEEauthorblockA{Optimización -- Ingeniería de Sistemas e Industrial\\
+Universidad Nacional de Colombia, Sede Bogotá}
+}
+
+\maketitle
+
+\begin{abstract}
+\pendiente{Integrante 4, al final: 150--250 palabras con problema, métodos, resultado principal y conclusión.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+optimización multiobjetivo, frontera de Pareto, selección de portafolios, restricción de cardinalidad, $\varepsilon$-restricción, NSGA-II
+\end{IEEEkeywords}
+
+\input{secciones/01_introduccion}
+\input{secciones/02_trabajos_relacionados}
+\input{secciones/03_formulacion}
+\input{secciones/04_metodos}
+\input{secciones/05_resultados}
+\input{secciones/06_sensibilidad}
+\input{secciones/07_discusion}
+\input{secciones/08_conclusiones}
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\appendix
+\section*{Anexo: matriz de literatura y código}
+\pendiente{Integrante 3: pasar aquí la tabla de literatura/matriz\_literatura.md.}
+Código y datos: \pendiente{enlace al repositorio}.
+
+\end{document}

@@ -1,0 +1,59 @@
+\section{Datos y métodos de solución}
+\label{sec:metodos}
+
+% Integrante 1
+\subsection{Datos}
+Se usa el conjunto público \emph{S\&P 500 stock data} de
+Kaggle~\cite{kaggle_sp500}, con precios diarios (apertura, máximo, mínimo,
+cierre y volumen) de 505 acciones del S\&P~500 entre el 8 de febrero de 2013
+y el 7 de febrero de 2018. Se conservan las 470 acciones con historia
+completa y se toman las $N$ más líquidas, es decir, las de mayor volumen medio
+negociado en dólares (precio de cierre por volumen). Es una regla reproducible y
+cercana a la de un gestor real, que solo compra lo que puede negociar sin mover
+el precio. Con los retornos simples diarios de los primeros cuatro años
+(1006 sesiones) se estiman $\mu$ y $\Sigma$, anualizados con 252 sesiones. El
+último año (252 sesiones) se reserva para evaluar fuera de muestra. Las
+instancias tienen $N=30$, 60 y 100 acciones. En la de $N=30$ la correlación media
+entre pares es de 0,35, y los retornos anuales estimados van de $-2$\,\% a
+53\,\%, con volatilidades entre 14\,\% y 46\,\%. Los parámetros base son
+$K=5$, $\ell=0{,}05$ y $u=0{,}40$.
+
+\subsection{Método exacto: $\varepsilon$-restricción}
+Primero se calculan los dos extremos de la frontera. El de mínimo riesgo es
+$P(-\infty)$. El de máximo retorno sale de maximizar $\mu^\top x$ y luego minimizar el
+riesgo con ese retorno fijo, para no quedarse con un punto débilmente
+dominado~\cite{mavrotas2009}. Después se resuelve $P(\varepsilon)$ sobre
+una malla uniforme de $n_\varepsilon=50$ valores entre los retornos de esos
+dos extremos. Cada subproblema se resuelve con SCIP, un solver de Branch \&
+Bound con relajaciones convexas, a través de PySCIPOpt. Para que la restricción
+cuadrática sea más fácil de manejar, el riesgo se escribe con la factorización
+de Cholesky $\Sigma=LL^\top$ como $t\ge\|y\|^2$, con $y=L^\top x$, y se minimiza
+el epígrafo $t$. Se exige una brecha relativa de $10^{-4}$, con un límite de
+60~s por subproblema. En cada punto se calcula $\lambda$ resolviendo el
+sistema lineal de KKT~\eqref{eq:kkt}. El método garantiza que cada punto
+obtenido es Pareto-óptimo, hasta la brecha, y alcanza también los puntos no
+soportados. Su costo es un MIQP por punto, y el tiempo de cada MIQP crece
+de forma combinatoria con $N$ y $K$.
+
+\subsection{Suma ponderada}
+Se resuelve $S(w)$ para 51 pesos uniformes en $[0,1]$, con el mismo solver y
+los mismos parámetros. Es el método más sencillo de plantear, pero solo
+encuentra puntos de la envolvente convexa de la
+frontera~\cite{das1997}, y pesos uniformes no producen puntos uniformes
+sobre la frontera.
+
+\subsection{Verificación}
+Las funciones de dominancia, frontera, ideal, nadir, rodilla e hipervolumen
+se probaron con el ejemplo de clase de los nueve planes de envío. Se
+comprobó que la frontera es $\{A,B,C,I,D,H\}$ y que ningún peso escoge $I$.
+El MIQP se comparó con una enumeración exhaustiva de soportes en una
+instancia de 6 acciones, y $\lambda$ se comparó con la diferencia central
+$[f_1^*(\varepsilon+\delta)-f_1^*(\varepsilon-\delta)]/2\delta$ (11 pruebas
+automáticas en \texttt{tests/}).
+
+% Integrante 2
+\subsection{Metaheurística: NSGA-II}
+\pendiente{Integrante 2: codificación, operador de reparación para cardinalidad y cotas, cruce y mutación, tamaño de población, generaciones, semillas, implementación (pymoo~\cite{blank2020}) y por qué estos parámetros. Referencia del algoritmo:~\cite{deb2002}.}
+
+\subsection{Métricas de comparación}
+\pendiente{Integrante 2: hipervolumen~\cite{zitzler1999} e IGD con objetivos normalizados por el ideal y el nadir de la unión de las fronteras, punto de referencia $(1{,}1;\,1{,}1)$, número de puntos no dominados y tiempo de cómputo. Las funciones ya están en \texttt{pareto.py}.}
