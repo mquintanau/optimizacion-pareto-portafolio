@@ -7,6 +7,7 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{cite}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
@@ -49,7 +50,33 @@ optimización multiobjetivo, frontera de Pareto, selección de portafolios, rest
 
 \appendix
 \section*{Anexo: matriz de literatura y código}
-\pendiente{Integrante 3: pasar aquí la tabla de literatura/matriz\_literatura.md.}
-Código y datos: \pendiente{enlace al repositorio}.
+La Tabla~\ref{tab:matriz} resume las fuentes usadas en la revisión de literatura.
+Código y datos: \url{https://github.com/mquintanau/optimizacion-pareto-portafolio}.
+
+\begin{table*}[!t]
+\centering
+\caption{Matriz de literatura.}
+\label{tab:matriz}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+Ref. & Problema & Modelo & Método & Datos & Conclusión\\
+\midrule
+\cite{bertsimas2009} & QP convexo con límite de variables no nulas: portafolios y selección de variables en regresión & Cuadrático con cardinalidad y compra mínima & Branch \& Bound sin binarias; nodos con Lemke; heurística en la raíz & Aleatorios, hasta 500 activos & Ventajas sobre CPLEX, sobre todo con $K$ pequeño frente al número de activos; probar optimalidad sigue siendo el cuello de botella\\
+\cite{bertsimas2022} & Portafolio disperso a gran escala & Media-varianza con cardinalidad, compra mínima y término ridge & Aproximación externa (planos de corte), exacto & OR-Library, instancias de Frangioni y Gentile, S\&P 500, Russell 1000, Wilshire 5000 & Certifica óptimos hasta 3200 acciones; la compra mínima y el retorno mínimo lo hacen más lento\\
+\cite{blank2020} & Falta de software multiobjetivo completo en Python & No aplica & Biblioteca pymoo: algoritmos, operadores propios, reparación e indicadores & Problemas de prueba & Marco modular y extensible; incluye NSGA-II, IGD e hipervolumen\\
+\cite{brito2014} & Cuántas acciones tener frente a media-varianza & Biobjetivo: cardinalidad y media-varianza (permite ventas en corto) & Búsqueda directa multiobjetivo sin derivadas & FTSE 100 y Fama/French & Muchos portafolios con pocas acciones superan fuera de muestra a los pesos iguales\\
+\cite{cesarone2010} & Portafolio con pocas acciones y cotas de peso & Media-varianza, MAD y CVaR con cardinalidad & Exacto por conjuntos crecientes (QP estándar); CPLEX para MAD y CVaR & OR-Library y cinco mercados nuevos; más de 2000 activos & Con cardinalidad la varianza mínima puede no ser convexa ni creciente; su método cuadrático es más rápido que CPLEX en los modelos lineales\\
+\cite{deb2002} & Optimización multiobjetivo general & No aplica & NSGA-II: orden no dominado, elitismo y distancia de crowding & Nueve problemas de prueba y otros con restricciones & Mejor dispersión y convergencia que PAES y SPEA en la mayoría, no en todos\\
+\cite{ikhlef2023} & Portafolio con cardinalidad y pares de activos prohibidos & Biobjetivo riesgo-retorno con binarias & Colonia de hormigas para elegir activos; NSGA-II y NSGA-III para pesos & Hang Seng, S\&P 100, S\&P 500, NASDAQ & Gana al exacto en alto retorno; el exacto es mejor en bajo riesgo en mercados pequeños. Comparación solo gráfica\\
+\cite{kaucic2019} & Portafolio con riesgo a la baja & Retorno con semivarianza, CVaR o ambos; sin cardinalidad & NSGA-II y SPEA2 con otros operadores; 20 corridas & Cinco mercados, 28 a 1203 activos & Sus variantes mejoran IGD e hipervolumen; las de la literatura fallan en universos grandes\\
+\cite{kim2005} & Generar fronteras biobjetivo bien repartidas & Suma ponderada con restricciones adicionales & Suma ponderada adaptativa & Dos ejemplos numéricos y una armadura & La suma ponderada usual no llega a zonas no convexas ni reparte bien; la adaptativa sí\\
+\cite{mavrotas2013} & Conjunto de Pareto exacto en programación entera & Programación entera multiobjetivo & $\varepsilon$-restricción aumentada (AUGMECON2) & Mochila multidimensional y set packing; caso de selección de proyectos & Encuentra el conjunto exacto y evita iteraciones redundantes\\
+\cite{ramezani2026} & Portafolio con cardinalidad en mercados grandes (preprint) & Media-varianza con límites al número de activos & NSGA-II con representación, operador y reparación propios & DAX 100, S\&P 100, Nikkei 225 y bolsa de Teherán & Supera al NSGA-II estándar, y la diferencia crece con el mercado; la referencia es la frontera sin cardinalidad\\
+\cite{zitzler1999} & Comparar algoritmos evolutivos multiobjetivo & Mochila 0/1 multiobjetivo & SPEA; medidas de espacio cubierto y cobertura & Nueve instancias de mochila y otros dos problemas & SPEA supera a los otros cuatro; sugiere comparar también con métodos exactos\\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \end{document}
