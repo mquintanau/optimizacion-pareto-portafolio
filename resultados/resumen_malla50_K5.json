@@ -1,0 +1,24 @@
+{
+  "60": {
+    "no_dominados": 50,
+    "no_soportados": 12,
+    "tiempo_total_s": 171.6,
+    "s_por_punto": 3.43,
+    "gap_max": 9.645432237137995e-05,
+    "estados": {
+      "optimal": 39,
+      "gaplimit": 11
+    }
+  },
+  "100": {
+    "no_dominados": 50,
+    "no_soportados": 13,
+    "tiempo_total_s": 434.4,
+    "s_por_punto": 8.68,
+    "gap_max": 8.51767225948402e-05,
+    "estados": {
+      "optimal": 40,
+      "gaplimit": 10
+    }
+  }
+}

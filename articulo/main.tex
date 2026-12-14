@@ -29,7 +29,25 @@ Universidad Nacional de Colombia, Sede Bogotá}
 \maketitle
 
 \begin{abstract}
-\pendiente{Integrante 4, al final: 150--250 palabras con problema, métodos, resultado principal y conclusión.}
+% Integrante 4
+Un gestor que reparte su capital entre acciones busca alto retorno y bajo
+riesgo, y en la práctica solo puede comprar unas pocas. Esa restricción de
+cardinalidad vuelve no convexa la frontera de Pareto riesgo--retorno. Este
+artículo mide cuánto pierde cada método al aproximarla. Con datos de 30, 60
+y 100 acciones del S\&P~500 (2013--2017) y un máximo de $K=5$ acciones, se
+compara la $\varepsilon$-restricción, resuelta como programa cuadrático
+entero mixto con SCIP, con la suma ponderada y con NSGA-II. Con 30 acciones,
+10 de los 50 puntos de la frontera exacta no son soportados: la suma
+ponderada no los encuentra y deja huecos con hasta 21,6\,\% de varianza
+extra. NSGA-II cubre toda la frontera entre 18 y 135 veces más rápido por
+punto, pero con cerca de 2\,\% más de varianza que el óptimo. El análisis de
+sensibilidad muestra que bajar $K$ encarece el riesgo y multiplica los
+saltos de la frontera, mientras que el peso máximo por acción solo cambia
+el tramo de alto retorno. Fuera de muestra (2017--2018), la frontera estimada
+conserva el orden de los portafolios, pero sobrestima el retorno: la rodilla
+rindió 21,7\,\% en lugar de 31,7\,\%. Concluimos que la frontera exacta es
+viable en estos tamaños y necesaria para ver la estructura no convexa, y que
+la decisión final debe tener en cuenta el error de estimación del retorno.
 \end{abstract}
 
 \begin{IEEEkeywords}
