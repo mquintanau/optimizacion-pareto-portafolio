@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Frontera de Pareto riesgo–retorno con cardinalidad</title>
+<meta name="claude:search" content="Presentación de 15 diapositivas de un proyecto universitario de optimización multiobjetivo: frontera de Pareto riesgo–retorno de un portafolio de acciones del S&amp;P 500 con restricción de cardinalidad. Compara ε-restricción exacta, suma ponderada y NSGA-II con gráficas interactivas, análisis de sensibilidad y evaluación fuera de muestra. Estilo oscuro de terminal financiera, se avanza con flechas o botones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -167,7 +168,7 @@ ul.clean li b { color: var(--text); font-weight: 600; }
 /* Navegación */
 .progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--gold); z-index: 10; transition: width .3s; }
 .nav { position: fixed; right: 22px; bottom: 16px; z-index: 10; display: flex; gap: 10px; align-items: center;
-  font-family: var(--mono); font-size: 13px; color: #6E7B95; opacity: 0; transition: opacity .2s; }
+  font-family: var(--mono); font-size: 13px; color: #6E7B95; opacity: .55; transition: opacity .2s; }
 .nav:hover { opacity: 1; }
 .nav button { background: rgba(255,255,255,.07); border: 1px solid var(--line); color: var(--text); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 15px; }
 
@@ -697,14 +698,16 @@ function ir(n) {
   if (g && !hechos[g] && D) { hechos[g] = true; graficas[g](); }
   document.getElementById('contador').textContent = `${actual + 1} / ${slides.length}`;
   document.getElementById('progress').style.width = ((actual + 1) / slides.length * 100) + '%';
-  history.replaceState(null, '', '#' + (actual + 1));
+  try { history.replaceState(null, '', '#' + (actual + 1)); } catch (e) {}
 }
 document.addEventListener('keydown', e => {
   if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); ir(actual + 1); }
   if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ir(actual - 1); }
   if (e.key === 'Home') ir(0);
   if (e.key === 'End') ir(slides.length - 1);
-  if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  if (e.key === 'f' || e.key === 'F') {
+    try { const r = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (err) {}
+  }
 });
 window.addEventListener('beforeprint', () => { slides.forEach(s => { const g = s.dataset.chart; if (g && !hechos[g]) { hechos[g] = true; graficas[g](); } }); });
 window.addEventListener('load', () => {
