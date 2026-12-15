@@ -4,10 +4,10 @@
 
 Con la restricción de cardinalidad, la frontera riesgo--retorno de 30
 acciones del S\&P~500 deja de ser convexa de forma medible: con $K=5$, 10 de
-sus 50 puntos no son soportados, y con $K=3$ lo son 29. Esto tiene tres
-consecuencias que salen de nuestros resultados.
+sus 50 puntos no son soportados, y con $K=3$ lo son 29. De nuestros
+resultados sacamos tres conclusiones.
 
-\textbf{El método importa.} La $\varepsilon$-restricción con un solver
+Primero, el método sí cambia el resultado. La $\varepsilon$-restricción con un solver
 exacto es la única de las tres técnicas que entrega la frontera completa,
 con los puntos no soportados y el multiplicador $\lambda$, y en $N\le100$
 lo hace en minutos. La suma ponderada no es más barata y deja huecos justo
@@ -16,7 +16,7 @@ $N=30$. NSGA-II es mucho más rápido y no depende de la convexidad, pero
 sus portafolios tienen cerca de 2\,\% más de varianza que el óptimo. Es la
 opción razonable cuando $N$ crece y basta una aproximación.
 
-\textbf{Los parámetros cambian la decisión de forma distinta.} Bajar $K$
+Segundo, $K$ y $u$ cambian la decisión de formas distintas. Bajar $K$
 encarece el riesgo en la zona media de la frontera (de 15,0\,\% a 17,2\,\%
 de volatilidad para 25\,\% de retorno al pasar de $K\ge10$ a $K=3$) y
 multiplica los saltos. La rodilla conserva un núcleo de acciones (CMCSA,
@@ -27,8 +27,8 @@ los extremos, también se mueve con $u$. Por eso conviene que el gestor
 elija con un nivel de retorno o de riesgo explícito, y no solo con la
 rodilla.
 
-\textbf{La frontera estimada ordena bien, pero no promete niveles.} Fuera de
-muestra, el orden de los portafolios se mantuvo (correlación de 0,94 en
+Tercero, la frontera estimada sirve para ordenar los portafolios, pero no
+para prometer niveles de retorno. Fuera de muestra, el orden de los portafolios se mantuvo (correlación de 0,94 en
 retorno y 0,99 en volatilidad), y la mayoría superó a la cartera de pesos
 iguales. Pero la rodilla rindió 10 puntos menos de lo estimado y quedó
 dominada, sobre todo por una acción cuyo retorno cambió de signo. Con pocas
@@ -39,7 +39,7 @@ resultado.
 un solo periodo (2013--2017) y se prueban en un solo año. No se incluyen
 costos de transacción ni rebalanceo, y la evaluación fuera de muestra
 mantiene pesos fijos. El número de puntos no soportados depende de la
-malla, y en $N=60$ y $N=100$ se usaron 20 puntos. La sensibilidad se hizo
+malla, y la comparación de métodos en $N=60$ y $N=100$ usó solo 20 puntos. La sensibilidad se hizo
 solo con $N=30$ y moviendo un parámetro a la vez.
 
 \textbf{Trabajo futuro.} Evaluar en varias ventanas móviles en lugar de un

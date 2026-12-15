@@ -8,9 +8,8 @@ acciones. Quiere un retorno esperado alto y un riesgo bajo, pero
 estos dos objetivos chocan: las acciones que más rinden son también las más
 volátiles. Por razones prácticas, como costos de transacción, seguimiento y
 montos mínimos de compra, solo puede tener \emph{a lo sumo} $K$ acciones, cada
-una con un peso de al menos $\ell$ y como máximo $u$. La optimización no
-escoge el portafolio: entrega la frontera de Pareto, que contiene los únicos
-compromisos razonables, y el gestor escoge en ella.
+una con un peso de al menos $\ell$ y como máximo $u$. La optimización entrega
+la frontera de Pareto y el gestor escoge en ella.
 
 \subsection{Notación}
 \begin{itemize}
@@ -48,8 +47,8 @@ es convexo, $f_1$ es convexa y $f_2$ es lineal, de modo que la frontera es
 convexa. Con la cardinalidad, $X$ es la unión de $\sum_{k\le K}\binom{N}{k}$
 poliedros, uno por cada soporte posible. La frontera pasa a ser la envolvente
 no dominada de muchas fronteras convexas, y por eso puede tener tramos no
-convexos y saltos~\cite{chang2000}. Esa no convexidad es la que separa a los
-métodos de este artículo.
+convexos y saltos~\cite{chang2000}. Los puntos de esos tramos son los que la
+suma ponderada no puede encontrar.
 
 \subsection{Los subproblemas escalares}
 \emph{$\varepsilon$-restricción}~\cite{haimes1971}: para cada nivel de retorno

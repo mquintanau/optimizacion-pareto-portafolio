@@ -1,14 +1,14 @@
-% Integrante 3 (falta lo que depende de los Integrantes 2 y 4)
+% Integrante 3 (V-B y fuera de muestra: integración, Integrante 1)
 \section{Discusión}
 \label{sec:discusion}
 
 \subsection{La frontera con cardinalidad no es convexa}
-Cesarone et al.~\cite{cesarone2010} muestran que, con cardinalidad, la varianza
-mínima no tiene por qué ser una función convexa del retorno. En nuestros datos
-eso no es una rareza teórica. En $N=30$, 10 de los 50 puntos de la frontera son no
+Cesarone et al.~\cite{cesarone2011} muestran que, con cardinalidad, la varianza
+mínima no tiene por qué ser una función convexa del retorno, y en nuestros
+datos eso pasa bastante. En $N=30$, 10 de los 50 puntos de la frontera son no
 soportados, y el multiplicador $\lambda$, que en una frontera convexa solo
-podría crecer, baja de forma clara siete veces al recorrerla. La explicación está en la
-decisión: a lo largo de los 50 puntos el conjunto de acciones compradas cambia 13
+podría crecer, baja de forma clara siete veces al recorrerla. Esto se explica
+por las acciones que se compran: a lo largo de los 50 puntos el conjunto de acciones compradas cambia 13
 veces. Entre dos cambios la frontera se comporta como la de Markowitz con esas
 acciones fijas. Al cambiar de acciones se pasa a otra curva, con otra
 pendiente. Para el gestor, eso significa que cerca de un cambio un poco más de
@@ -21,23 +21,16 @@ quedan tramos vacíos, el mayor entre 26,9\,\% y 30,7\,\% de retorno y otro entr
 13,0\,\% y 16,4\,\%, en los que la $\varepsilon$-restricción sí encuentra
 portafolios eficientes no soportados.
 
-Sin embargo, la pérdida medida es pequeña. Con los objetivos normalizados por el
-ideal y el nadir de la unión de ambas fronteras, el hipervolumen es 0,919 para la
-suma ponderada y 0,927 para la $\varepsilon$-restricción, menos de 1\,\% de
-diferencia, y el IGD es 0,014. El hipervolumen premia cubrir la forma general de la
-frontera y casi no castiga huecos poco profundos. Por eso conviene leerlo junto
-con los huecos: con estos 51 pesos, un gestor que busque 28\,\% de retorno solo
-recibe portafolios de 26,9\,\% o de 30,7\,\%, aunque el indicador diga que la
-frontera está casi completa. La rodilla de $N=30$, en cambio, es un punto soportado, así
-que quien solo busque ese compromiso no pierde nada por usar el método sencillo.
+Sin embargo, el hipervolumen apenas lo nota: 0,920 frente a 0,927 en $N=30$, y
+en $N=100$ la suma ponderada queda incluso un poco arriba (0,981 frente a
+0,980) porque con 20 puntos el indicador depende de dónde caen. El
+hipervolumen premia cubrir la forma general y casi no castiga huecos poco
+profundos, pero un gestor que busque 28\,\% de retorno solo recibe
+portafolios de 26,9\,\% o de 30,7\,\%. La rodilla de $N=30$, en cambio, es un
+punto soportado, así que quien solo busque ese compromiso no pierde nada
+por usar el método sencillo.
 
-En $N=100$ la suma ponderada tiene incluso un hipervolumen ligeramente mayor
-(0,981 frente a 0,980). Esto no contradice que el otro método sea exacto: cada
-punto de la $\varepsilon$-restricción es óptimo, pero con 20 puntos la malla es
-gruesa y el indicador depende también de dónde caen. Las diferencias de
-hipervolumen de ese tamaño no deben interpretarse como ventaja de un método.
-
-\subsection{El costo de la garantía}
+\subsection{Tiempo del método exacto}
 El tiempo medio por subproblema pasa de 0,42~s con $N=30$ a 3,98~s con $N=100$, y en
 $N=100$ el más lento tarda 18,3~s. Todos se cierran dentro de la brecha pedida. En
 estos tamaños el método exacto es una opción práctica, en línea con lo que
@@ -49,21 +42,37 @@ combinaciones de acciones poco volátiles dan varianzas parecidas y cuesta más
 descartarlas.
 
 \subsection{NSGA-II frente a la frontera exacta}
-\pendiente{Integrante 3, cuando el Integrante 2 tenga la tabla: ¿pierde calidad
-NSGA-II al pasar de $N=30$ a $N=100$, como reportan \cite{kaucic2019} y
-\cite{ramezani2026} para las configuraciones estándar? ¿Falla más en bajo riesgo
-que en alto retorno, como en \cite{ikhlef2023}? ¿Encuentra los puntos no
-soportados? Aclarar que esos trabajos usan otras medidas de riesgo, otras cotas u
-otra frontera de referencia.}
+Kaucic et al.~\cite{kaucic2019} y Ramezani y Abouei Ardakan~\cite{ramezani2026}
+reportan que las configuraciones estándar de NSGA-II pierden calidad al crecer
+el mercado. Aquí no se observa eso entre $N=30$ y $N=100$: el IGD queda entre
+0,006 y 0,008 y la brecha media de riesgo entre 2,0\,\% y 2,2\,\%
+(Tabla~\ref{tab:comparacion}). Lo atribuimos, como Ramezani y Abouei Ardakan,
+a usar operadores hechos para el problema: la reparación garantiza
+portafolios factibles y la población inicial dispersa evita que todos
+terminen cerca de pesos iguales. Además, $N\le100$ con $K=5$ es un universo
+pequeño frente a los suyos. Ikhlef y Aïder~\cite{ikhlef2023} encuentran que el
+método exacto es mejor en bajo riesgo y su algoritmo en alto retorno. Aquí la
+brecha de NSGA-II es menor en el tercio de mayor retorno (1,6\,\% a 1,7\,\%)
+que en el de menor retorno (1,9\,\% a 2,2\,\%), y la mayor está en la zona
+media (2,5\,\% a 2,7\,\%). En el extremo de mínimo riesgo la brecha crece
+con $N$ (0,9\,\%, 1,7\,\% y 3,1\,\%), y en $N=100$ ninguna semilla llega al
+retorno del portafolio de varianza mínima (10,6\,\%; NSGA-II empieza entre
+10,7\,\% y 13,6\,\%). Por último, NSGA-II no distingue los puntos no
+soportados: su brecha allí (2,1\,\% a 2,3\,\%) es casi la misma que en los
+soportados. Hay que tener en cuenta que Kaucic et al.\ no imponen
+cardinalidad ni usan la varianza, y que Ramezani y Abouei Ardakan miden
+contra la frontera sin cardinalidad.
 
 \subsection{Alcance y limitaciones}
 La comparación con la literatura es cualitativa. Los trabajos citados usan otros
 mercados, otros valores de $K$ y otras cotas, de modo que sus cifras no son
 comparables una a una con las nuestras. Además, el número de puntos no soportados
-depende de la malla: con 20 puntos en $N=60$ y $N=100$ se ven 2 y 1, y eso no
-prueba que esas fronteras sean más convexas. Por último, la frontera es exacta
+depende de la malla: con 20 puntos en $N=60$ y $N=100$ se ven 2 y 1, y con 50
+puntos, 12 y 13. Puede haber más saltos que ninguna de las dos mallas ve. Por último, la frontera es exacta
 respecto a $\mu$ y $\Sigma$ estimados con datos de 2013 a 2017. Que un portafolio
 sea óptimo con esas estimaciones no garantiza que lo sea después.
-\pendiente{Integrante 3 con Integrante 4: contrastar la evaluación fuera de
-muestra con \cite{brito2014}, donde portafolios de pocas acciones superan a
-la estrategia de pesos iguales.}
+Aun así, la evaluación fuera de muestra coincide con Brito y
+Vicente~\cite{brito2014}, para quienes muchos portafolios de pocas acciones
+superan a los pesos iguales: 39 de nuestros 50 portafolios con $K=5$ superaron
+a 1/N en retorno y 37 en retorno por unidad de volatilidad
+(Sec.~\ref{sec:sensibilidad}). Los que no lo lograron son los de menor riesgo.

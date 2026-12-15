@@ -39,8 +39,8 @@ compara la $\varepsilon$-restricción, resuelta como programa cuadrático
 entero mixto con SCIP, con la suma ponderada y con NSGA-II. Con 30 acciones,
 10 de los 50 puntos de la frontera exacta no son soportados: la suma
 ponderada no los encuentra y deja huecos con hasta 21,6\,\% de varianza
-extra. NSGA-II cubre toda la frontera entre 18 y 135 veces más rápido por
-punto, pero con cerca de 2\,\% más de varianza que el óptimo. El análisis de
+extra. NSGA-II aproxima la frontera entre 18 y 135 veces más rápido por
+punto, con cerca de 2\,\% más de varianza que el óptimo. El análisis de
 sensibilidad muestra que bajar $K$ encarece el riesgo y multiplica los
 saltos de la frontera, mientras que el peso máximo por acción solo cambia
 el tramo de alto retorno. Fuera de muestra (2017--2018), la frontera estimada
@@ -66,12 +66,12 @@ optimización multiobjetivo, frontera de Pareto, selección de portafolios, rest
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
 
-\appendix
+\onecolumn
 \section*{Anexo: matriz de literatura y código}
 La Tabla~\ref{tab:matriz} resume las fuentes usadas en la revisión de literatura.
 Código y datos: \url{https://github.com/mquintanau/optimizacion-pareto-portafolio}.
 
-\begin{table*}[!t]
+\begin{table}[h!]
 \centering
 \caption{Matriz de literatura.}
 \label{tab:matriz}
@@ -85,7 +85,7 @@ Ref. & Problema & Modelo & Método & Datos & Conclusión\\
 \cite{bertsimas2022} & Portafolio disperso a gran escala & Media-varianza con cardinalidad, compra mínima y término ridge & Aproximación externa (planos de corte), exacto & OR-Library, instancias de Frangioni y Gentile, S\&P 500, Russell 1000, Wilshire 5000 & Certifica óptimos hasta 3200 acciones; la compra mínima y el retorno mínimo lo hacen más lento\\
 \cite{blank2020} & Falta de software multiobjetivo completo en Python & No aplica & Biblioteca pymoo: algoritmos, operadores propios, reparación e indicadores & Problemas de prueba & Marco modular y extensible; incluye NSGA-II, IGD e hipervolumen\\
 \cite{brito2014} & Cuántas acciones tener frente a media-varianza & Biobjetivo: cardinalidad y media-varianza (permite ventas en corto) & Búsqueda directa multiobjetivo sin derivadas & FTSE 100 y Fama/French & Muchos portafolios con pocas acciones superan fuera de muestra a los pesos iguales\\
-\cite{cesarone2010} & Portafolio con pocas acciones y cotas de peso & Media-varianza, MAD y CVaR con cardinalidad & Exacto por conjuntos crecientes (QP estándar); CPLEX para MAD y CVaR & OR-Library y cinco mercados nuevos; más de 2000 activos & Con cardinalidad la varianza mínima puede no ser convexa ni creciente; su método cuadrático es más rápido que CPLEX en los modelos lineales\\
+\cite{cesarone2011} & Portafolio con pocas acciones y cotas de peso & Media-varianza, MAD y CVaR con cardinalidad & Exacto por conjuntos crecientes (QP estándar); CPLEX para MAD y CVaR & OR-Library y cinco mercados nuevos; más de 2000 activos & Con cardinalidad la varianza mínima puede no ser convexa ni creciente; su método cuadrático es más rápido que CPLEX en los modelos lineales\\
 \cite{deb2002} & Optimización multiobjetivo general & No aplica & NSGA-II: orden no dominado, elitismo y distancia de crowding & Nueve problemas de prueba y otros con restricciones & Mejor dispersión y convergencia que PAES y SPEA en la mayoría, no en todos\\
 \cite{ikhlef2023} & Portafolio con cardinalidad y pares de activos prohibidos & Biobjetivo riesgo-retorno con binarias & Colonia de hormigas para elegir activos; NSGA-II y NSGA-III para pesos & Hang Seng, S\&P 100, S\&P 500, NASDAQ & Gana al exacto en alto retorno; el exacto es mejor en bajo riesgo en mercados pequeños. Comparación solo gráfica\\
 \cite{kaucic2019} & Portafolio con riesgo a la baja & Retorno con semivarianza, CVaR o ambos; sin cardinalidad & NSGA-II y SPEA2 con otros operadores; 20 corridas & Cinco mercados, 28 a 1203 activos & Sus variantes mejoran IGD e hipervolumen; las de la literatura fallan en universos grandes\\
@@ -95,6 +95,6 @@ Ref. & Problema & Modelo & Método & Datos & Conclusión\\
 \cite{zitzler1999} & Comparar algoritmos evolutivos multiobjetivo & Mochila 0/1 multiobjetivo & SPEA; medidas de espacio cubierto y cobertura & Nueve instancias de mochila y otros dos problemas & SPEA supera a los otros cuatro; sugiere comparar también con métodos exactos\\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \end{document}

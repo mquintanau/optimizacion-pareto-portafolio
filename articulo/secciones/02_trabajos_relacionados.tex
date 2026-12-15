@@ -4,7 +4,7 @@
 
 \subsection{La cardinalidad cambia el problema}
 Sin límite en el número de acciones, el modelo media-varianza es un programa
-cuadrático convexo. Cesarone et al.~\cite{cesarone2010} demuestran que en ese
+cuadrático convexo. Cesarone et al.~\cite{cesarone2011} demuestran que en ese
 caso la varianza mínima es una función creciente y convexa del retorno exigido
 (a partir del retorno del portafolio de mínima varianza), y que al limitar el
 número de acciones y acotar sus pesos esa función ya no tiene por qué ser
@@ -27,8 +27,9 @@ Cory-Wright~\cite{bertsimas2022} agregan un término de regularización
 \emph{ridge} y usan aproximación externa, con lo que certifican soluciones en
 universos de hasta 3200 acciones. También muestran que restricciones
 adicionales, como la compra mínima o un retorno mínimo, hacen más lento el
-método. Nuestros subproblemas de $\varepsilon$-restricción tienen las dos. Estos estudios miden el tiempo de \emph{un}
-problema. Ninguno de los dos busca trazar la frontera completa.
+método. Nuestros subproblemas de $\varepsilon$-restricción tienen las dos.
+Eso sí, los dos trabajos miden el tiempo de \emph{un} problema y no trazan la
+frontera completa.
 
 \subsection{Cómo se genera una frontera}
 La suma ponderada y la $\varepsilon$-restricción son los dos métodos más
@@ -75,5 +76,5 @@ alcanzar. Ikhlef y Aïder sí comparan con un método exacto, pero a partir de l
 gráficas publicadas por otros autores y sin indicadores numéricos. En los
 trabajos que revisamos no encontramos una comparación que mida, con indicadores y
 en la misma instancia, la distancia de la suma ponderada y de NSGA-II a la
-frontera exacta \emph{con} cardinalidad. Eso es lo que se hace aquí, con
+frontera exacta \emph{con} cardinalidad. Eso es lo que hacemos aquí, con
 instancias de tamaño moderado en las que la frontera exacta se puede calcular.

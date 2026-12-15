@@ -1,8 +1,8 @@
 \section{Resultados}
 \label{sec:resultados}
 
-\subsection{Frontera exacta (resultado preliminar, Integrante 1)}
-La Fig.~\ref{fig:exacta} muestra la frontera obtenida con 50 subproblemas de
+\subsection{Frontera exacta}
+La Fig.~\ref{fig:comparacion} muestra la frontera obtenida con 50 subproblemas de
 $\varepsilon$-restricción sobre la instancia $N=30$, $K=5$, $\ell=0{,}05$,
 $u=0{,}40$. Los 50 puntos son no dominados y se resolvieron a optimalidad
 (brecha relativa $\le 10^{-4}$) en 21,1~s en total (0,42~s por punto).
@@ -11,21 +11,14 @@ convexa de la frontera y ninguna suma ponderada los puede encontrar. En efecto,
 con 51 pesos la suma ponderada solo produjo 46 puntos distintos y dejó huecos
 visibles entre 13\,\% y 16\,\% de retorno y alrededor de 29\,\% y 37\,\%.
 La frontera con cardinalidad queda por debajo de la de Markowitz sin
-cardinalidad: limitar a cinco activos cuesta diversificación, sobre todo en
-la zona de bajo riesgo.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{frontera_exacta_N30_K5}
-\caption{Frontera de Pareto exacta ($\varepsilon$-restricción) para $N=30$,
-$K=5$. Los círculos vacíos son puntos no soportados; los cuadrados son las
-soluciones de la suma ponderada con 51 pesos.}
-\label{fig:exacta}
-\end{figure}
+cardinalidad (Fig.~\ref{fig:sensK}): limitar a cinco activos cuesta
+diversificación.
 
 \begin{table}[t]
 \centering
-\caption{Costo del método exacto según el tamaño del universo ($K=5$).}
+\caption{Costo del método exacto según el tamaño del universo y la malla
+($K=5$). $^\ast$Corridas de la Sec.~\ref{sec:sensibilidad}, en un equipo
+cerca de 2,4 veces más lento.}
 \label{tab:escala}
 \begin{tabular}{rrrrr}
 \toprule
@@ -33,23 +26,27 @@ $N$ & subproblemas & s/punto & brecha máx. & no soportados\\
 \midrule
 30  & 50 & 0,42 & $9{,}9\times10^{-5}$ & 10\\
 60  & 20 & 1,38 & $4{,}0\times10^{-5}$ & 2\\
+60  & 50$^\ast$ & 3,43 & $9{,}6\times10^{-5}$ & 12\\
 100 & 20 & 3,98 & $3{,}8\times10^{-5}$ & 1\\
+100 & 50$^\ast$ & 8,68 & $8{,}5\times10^{-5}$ & 13\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 La Tabla~\ref{tab:escala} muestra que el tiempo por subproblema crece casi
 diez veces al pasar de 30 a 100 acciones, aunque todos los puntos siguen
-resolviéndose a optimalidad. Con mallas de 20 puntos en $N=60$ y $N=100$
-se detectan menos puntos no soportados. Eso no quiere decir que la frontera
-sea más convexa: una malla más gruesa ve menos saltos. \pendiente{Integrante 4:
-confirmar con 50 puntos si alcanza el tiempo.}
+resolviéndose dentro de la brecha pedida. Con mallas de 20 puntos en $N=60$ y
+$N=100$ solo se detectan 2 y 1 puntos no soportados, pero al repetirlas con 50
+puntos aparecen 12 y 13 (24\,\% y 26\,\%), una proporción parecida a la de
+$N=30$ (20\,\%). O sea que la no convexidad sigue ahí al crecer $N$ y la
+malla gruesa simplemente no la veía. La comparación de métodos que sigue usa
+las mallas de 20 puntos.
 
 \subsection{Comparación de métodos}
 La Tabla~\ref{tab:comparacion} resume los tres métodos en las tres
 instancias, y la Fig.~\ref{fig:comparacion} superpone las fronteras para
-$N=30$. A simple vista los tres métodos quedan sobre la misma curva. Las
-diferencias aparecen al medirlas. La brecha de la tabla es la de riesgo
+$N=30$. A simple vista los tres métodos quedan sobre la misma curva, y las
+diferencias solo se ven al medirlas. La brecha de la tabla es la de riesgo
 frente a la frontera exacta; la brecha del solver en los métodos exactos es
 menor que $10^{-4}$ en todos los subproblemas (Tabla~\ref{tab:escala}).
 
@@ -83,8 +80,10 @@ $N$ & Método & Pts. & HV & IGD & Brecha & $t$ (s) & s/pto.\\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{comparacion_fronteras_N30_K5}
-\caption{Fronteras de los tres métodos para $N=30$, $K=5$. NSGA-II se
-muestra con la semilla de hipervolumen mediano.}
+\caption{Fronteras de los tres métodos para $N=30$, $K=5$. Los círculos
+vacíos son puntos no soportados de la $\varepsilon$-restricción; los
+cuadrados, la suma ponderada con 51 pesos. NSGA-II se muestra con la
+semilla de hipervolumen mediano.}
 \label{fig:comparacion}
 \end{figure}
 
@@ -96,45 +95,30 @@ muestra con la semilla de hipervolumen mediano.}
 \label{fig:brecha}
 \end{figure}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{tiempo_vs_N_K5}
-\caption{Tiempo por punto de la frontera según el tamaño del universo (escala
-logarítmica).}
-\label{fig:tiempo}
-\end{figure}
-
-\textbf{Calidad.} NSGA-II nunca supera a la $\varepsilon$-restricción punto a
+NSGA-II nunca supera a la $\varepsilon$-restricción punto a
 punto: con el mismo retorno, su portafolio tiene en promedio entre 2,0\,\% y
 2,2\,\% más varianza que el óptimo, y en el peor punto entre 4,7\,\% y 6,1\,\%.
 Esa brecha es pareja a lo largo de toda la frontera
 (Fig.~\ref{fig:brecha}) y varía poco entre semillas (desviación de 0,1 a
 0,4 puntos porcentuales). Aun así, su hipervolumen es un poco mayor que el
 de la frontera exacta, porque entrega 100 puntos contra 50 o 20 y llena los
-espacios entre puntos de la malla. Por eso el HV solo no basta para
-comparar, y el IGD y la brecha muestran que la frontera exacta es la mejor.
+espacios entre puntos de la malla. Por eso el HV solo no sirve para
+comparar; el IGD y la brecha sí muestran que la frontera exacta es la mejor.
 
 La suma ponderada se comporta distinto: donde encuentra un punto, ese punto es
 óptimo, pero la brecha se dispara cerca de los tramos no convexos. En $N=30$
 llega a 21,6\,\% de varianza extra alrededor de 27\,\% de retorno, justo
 donde están los puntos no soportados (Fig.~\ref{fig:brecha}). De los 10 puntos
 no soportados, la suma ponderada se acerca a menos de 1\,\% de riesgo a uno
-solo, y NSGA-II a 2,4 en promedio. NSGA-II no tiene el problema de la
-convexidad, porque no usa pesos, pero tampoco llega al óptimo: cubre los
-huecos con portafolios cercanos y no con los exactos. Su IGD es entre 2 y 4
+solo, y NSGA-II a 2,4 en promedio. NSGA-II no depende de la convexidad,
+porque no usa pesos, y cubre los huecos, aunque con portafolios cercanos a
+los óptimos y no con los óptimos mismos. Su IGD es entre 2 y 4
 veces menor que el de la suma ponderada en las tres instancias.
 
-\textbf{Costo.} Los métodos exactos resuelven un MIQP por punto, y el tiempo por
-punto crece casi diez veces de $N=30$ a $N=100$ (Fig.~\ref{fig:tiempo}).
+En tiempo, los métodos exactos resuelven un MIQP por punto, y el tiempo por
+punto crece casi diez veces de $N=30$ a $N=100$ (Tabla~\ref{tab:comparacion}).
 NSGA-II tarda entre 2 y 3~s por corrida en todas las instancias, porque
 evaluar un portafolio cuesta lo mismo con cualquier $N$ y el número de
 evaluaciones es fijo ($100\times300$). En $N=100$ entrega una frontera de 100
 puntos 27 veces más rápido de lo que la $\varepsilon$-restricción entrega una
 de 20, y cada uno de sus puntos sale unas 135 veces más barato.
-
-En resumen, si se necesita la frontera exacta, con los puntos no soportados y
-el multiplicador $\lambda$, la $\varepsilon$-restricción es el único de los
-tres métodos que la da. La suma ponderada no ahorra tiempo frente a ella y
-deja huecos. NSGA-II es la opción cuando $N$ crece y basta una aproximación
-con cerca de 2\,\% de riesgo de más, o como punto de partida para escoger
-dónde poner la malla de la $\varepsilon$-restricción.

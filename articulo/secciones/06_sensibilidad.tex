@@ -50,7 +50,7 @@ cardinalidad (línea punteada) casi coincide con la de $K=30$.}
 \label{fig:sensK}
 \end{figure}
 
-\textbf{La frontera.} Al bajar $K$ la frontera se aleja de la de Markowitz,
+Al bajar $K$ la frontera se aleja de la de Markowitz,
 sobre todo en la zona media. Para obtener 25\,\% de retorno, la volatilidad
 mínima es 15,0\,\% con $K\ge10$ (14,9\,\% sin cardinalidad), 15,7\,\% con
 $K=5$ y 17,2\,\% con $K=3$. El extremo de máximo retorno no cambia
@@ -62,7 +62,7 @@ quedan algunos porque el peso mínimo $\ell$ también hace no convexo el
 conjunto factible. Por eso la suma ponderada empeora justo en los valores
 de $K$ que un gestor usaría en la práctica.
 
-\textbf{La decisión.} La rodilla conserva un núcleo de tres acciones (CMCSA,
+En cuanto a la decisión, la rodilla conserva un núcleo de tres acciones (CMCSA,
 FB y NFLX) en todos los casos. Lo que cambia es qué se agrega: con $K=4$
 entra AGN, con $K=5$ MSFT, y con $K=8$ entran DIS, AAPL y AMZN. A partir de
 $K=10$ la rodilla usa solo 9 acciones, así que la cardinalidad deja de
@@ -96,17 +96,7 @@ $u$ & NS & Máx. retorno (vol.) & Rodilla (vol.; ret.) & Portafolio de máximo r
 \end{tabular}}
 \end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{sensibilidad_u_N30}
-\caption{Fronteras exactas para distintos $u$ ($N=30$, $K=5$). Las curvas
-coinciden en la zona de bajo y medio riesgo; $u$ solo alarga el tramo de
-alto retorno.}
-\label{fig:sensu}
-\end{figure}
-
-El peso máximo solo actúa en el tramo de alto retorno
-(Fig.~\ref{fig:sensu}). El portafolio de mínimo riesgo es prácticamente el
+El peso máximo solo actúa en el tramo de alto retorno. El portafolio de mínimo riesgo es prácticamente el
 mismo para $u\ge0{,}40$ (T 28\,\%, PG 27\,\%, JNJ 24\,\%, PFE 12\,\%, AAPL
 8\,\%) y muy parecido con $u=0{,}25$. Para 25\,\% de retorno, las cuatro
 fronteras piden entre 15,6\,\% y 15,8\,\% de volatilidad, una diferencia del
@@ -114,12 +104,11 @@ orden de la malla. En cambio, al subir $u$ el extremo de máximo retorno se
 concentra: con $u=1$ el modelo pone todo el capital en NFLX, que es
 exactamente lo que la cota $u$ intenta evitar.
 
-La rodilla se mueve mucho (de 26,9\,\% a 42,2\,\% de retorno), pero no
-porque cambien los portafolios de la zona media: se mueve porque el extremo
-de máximo retorno se aleja y la rodilla se calcula con los extremos. Esto
-importa para la decisión. Si el gestor elige \emph{la rodilla}, al relajar
-$u$ termina en un portafolio más arriesgado sin que el mercado haya
-cambiado. Si elige un nivel de retorno, $u$ casi no le afecta por debajo de
+La rodilla sí se mueve mucho (de 26,9\,\% a 42,2\,\% de retorno), aunque
+los portafolios de la zona media casi no cambian: como se calcula con los
+extremos, se corre cuando el extremo de máximo retorno se aleja. Si el
+gestor elige \emph{la rodilla}, al relajar $u$ termina en un portafolio más
+arriesgado sin que el mercado haya cambiado. Si elige un nivel de retorno, $u$ casi no le afecta por debajo de
 35\,\%. Con $u=0{,}25$ hay más puntos no soportados (21), porque el tope
 obliga a cambiar de acciones más seguido para subir el retorno.
 
@@ -141,14 +130,14 @@ para $N=30$, $K=5$. La cruz es la cartera de pesos iguales.}
 \label{fig:fuera}
 \end{figure}
 
-\textbf{El orden se conserva, el nivel no.} El retorno real y el estimado
-tienen correlación de 0,94 a lo largo de la frontera, y la volatilidad, de
-0,99: los portafolios que el modelo considera más arriesgados y rentables
-lo siguen siendo. Pero los niveles cambian. Los 50 portafolios tuvieron
-menos volatilidad de la estimada, y 43 tuvieron menos retorno. Para ese año,
+El retorno real y el estimado tienen correlación de 0,94 a lo largo de la
+frontera, y la volatilidad, de 0,99: los portafolios que el modelo considera
+más arriesgados y rentables lo siguen siendo. Los niveles, en cambio, no se
+cumplen: los 50 portafolios tuvieron menos volatilidad de la estimada, y 43
+tuvieron menos retorno. Para ese año,
 el modelo fue optimista en retorno y pesimista en riesgo.
 
-\textbf{La rodilla.} La rodilla estimada (31,7\,\% de retorno y 18,5\,\% de
+La rodilla estimada (31,7\,\% de retorno y 18,5\,\% de
 volatilidad) dio en la realidad 21,7\,\% y 13,5\,\%. Quedó en el puesto 25 de
 50 por retorno real y otros portafolios de la misma frontera la dominaron.
 La causa principal es una sola acción: AGN, con 16\,\% del peso, tenía un
@@ -161,7 +150,7 @@ entre en la frontera, obtuvieron entre 20\,\% y 27\,\% con volatilidades de
 retorno y 37 en retorno por unidad de volatilidad; los que no lo lograron
 son los de más bajo riesgo.
 
-\textbf{Rodillas por $K$.} Con más acciones, la rodilla tuvo menos
+Al comparar las rodillas de cada $K$, con más acciones la rodilla tuvo menos
 volatilidad real: 15,5\,\% con $K=3$, 13,5\,\% con $K=5$ y 12,4\,\% con
 $K=10$. El retorno real fue de cerca de 22\,\% con $K=5$, 8 y 10, pero no
 siguió un patrón: con $K=4$ fue 16,0\,\%, porque AGN pesaba 20\,\%, y con
