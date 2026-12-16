@@ -10,3 +10,6 @@ __pycache__/
 *.fdb_latexmk
 .DS_Store
 .pytest_cache/
+
+presentacion/
+articulo/
